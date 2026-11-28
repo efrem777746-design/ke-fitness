@@ -62,7 +62,7 @@ export default function CookiePreferences() {
           Настройки cookies
         </h2>
         <p className="mt-1 text-sm leading-5 text-neutral-700 sm:mt-2 sm:leading-6">
-          С вашего согласия Google Ads измеряет заявки с рекламы с помощью cookies. Выбор можно изменить внизу страницы.
+          С вашего согласия сайт использует cookies и передаёт Google Ads идентификатор рекламного клика и факт заявки. Выбор можно изменить внизу страницы.
         </p>
         <details className="mt-1.5 text-sm leading-5 text-neutral-700 sm:mt-2 sm:leading-6">
           <summary className="w-fit cursor-pointer underline underline-offset-2">Подробнее о cookies</summary>

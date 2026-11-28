@@ -1,6 +1,7 @@
 const ADS_ID = "AW-18590363162";
 const LEAD_DESTINATION = `${ADS_ID}/twaACKiFp78dEJrcyaBF`;
-const CONSENT_KEY = "ke-fitness-consent-v1";
+const CONSENT_KEY = "ke-fitness-consent-v2";
+const LEGACY_CONSENT_KEY = "ke-fitness-consent-v1";
 const CHOICE_LIFETIME = 180 * 24 * 60 * 60 * 1000;
 
 const denied = {
@@ -9,7 +10,7 @@ const denied = {
   ad_personalization: "denied",
   analytics_storage: "denied",
 } as const;
-const measurementAllowed = { ...denied, ad_storage: "granted" } as const;
+const measurementAllowed = { ...denied, ad_storage: "granted", ad_user_data: "granted" } as const;
 
 type Choice = "allowed" | "denied";
 type Preference = { choice: Choice; expires: number };
@@ -45,16 +46,25 @@ function startGoogleTag() {
   document.head.appendChild(script);
 }
 
-export function restoreMeasurementConsent() {
+function readPreference(key: string): Preference | null {
   try {
-    const saved: Partial<Preference> | null = JSON.parse(localStorage.getItem(CONSENT_KEY) ?? "null");
-    preference =
-      saved && (saved.choice === "allowed" || saved.choice === "denied") &&
-      typeof saved.expires === "number" && saved.expires > Date.now()
-        ? { choice: saved.choice, expires: saved.expires }
-        : null;
+    const saved: Partial<Preference> | null = JSON.parse(localStorage.getItem(key) ?? "null");
+    if (saved && (saved.choice === "allowed" || saved.choice === "denied") &&
+      typeof saved.expires === "number" && saved.expires > Date.now()) {
+      return { choice: saved.choice, expires: saved.expires };
+    }
   } catch {
-    preference = null;
+    return null;
+  }
+  return null;
+}
+
+export function restoreMeasurementConsent() {
+  preference = readPreference(CONSENT_KEY);
+  if (!preference) {
+    // Honor prior refusals. An older approval did not cover click attribution.
+    const legacy = readPreference(LEGACY_CONSENT_KEY);
+    if (legacy?.choice === "denied") preference = legacy;
   }
   applyConsent();
   return preference?.choice ?? null;
@@ -94,6 +104,7 @@ export function trackAcceptedLead(leadId: string) {
   window.gtag?.("event", "conversion", {
     send_to: LEAD_DESTINATION,
     transaction_id: leadId,
+    user_data: {},
   });
 }
 
