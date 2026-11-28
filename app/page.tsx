@@ -1,23 +1,18 @@
 "use client";
 
 import Image from "next/image";
+import ApplicationForm from "../components/ApplicationForm";
 import ClientResults from "../components/ClientResults";
 import CookiePreferences from "../components/CookiePreferences";
-import { trackAcceptedLead, trackContactClick } from "../lib/ads-measurement";
+import TrainerProfile from "../components/TrainerProfile";
+import { trackContactClick } from "../lib/ads-measurement";
+import { stockholmServices, stockholmTraining } from "../lib/stockholm-training";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Check, ChevronDown, Dumbbell, MessageCircle, Play, Salad, ScanLine, Sparkles, TrendingUp, X } from "lucide-react";
-import { useRef, useState, type FormEvent } from "react";
+import { ArrowDownRight, ArrowUpRight, Check, ChevronDown, Dumbbell, MessageCircle, Play, Salad, ScanLine, TrendingUp } from "lucide-react";
+import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
 
-const images = { hero: "/images/hero.png", about: "/images/about-stainless.png", contact: "/images/contact-training.jpg" };
-const stockholmTraining = "Персональные тренировки в Стокгольме";
-const stockholmServices = [
- "Индивидуальные тренировки в тренажёрном зале, дома и на улице.",
- "Снижение веса и набор мышечной массы.",
- "Обучение правильной технике упражнений.",
- "Индивидуальный подход.",
- "Тренировки на русском языке.",
-];
+const images = { hero: "/images/hero.png", contact: "/images/contact-training.jpg" };
 
 const benefits: [LucideIcon, string, string][] = [
   [Dumbbell,"Индивидуальная программа","Тренировки выстраиваются вокруг вашей цели, графика и доступного оборудования."],
@@ -52,61 +47,6 @@ const plans = [
 ];
 const faqs = [["Можно ли заниматься дома?","Да. Программа учитывает ваше оборудование: от тренировок с собственным весом до полноценного зала."],["Подходит ли сопровождение новичкам?","Да. Нагрузка и объяснения подстраиваются под ваш текущий опыт, поэтому начинать можно без подготовки."],["Нужно ли считать калории?","Не всегда. Мы выбираем формат, который помогает стабильно двигаться к цели и не перегружает повседневную жизнь."],["Как происходит общение?","Основная связь — в мессенджере. Вы отправляете отчёты и вопросы, а я даю обратную связь в согласованном формате."],["Как быстро я получу программу?","После консультации, анкеты, фото и замеров подготовка программы обычно занимает несколько рабочих дней."]];
 const rise = { hidden:{opacity:0,y:22}, show:{opacity:1,y:0} };
-
-function ApplicationForm({ plan, onClose }: { plan: string; onClose: () => void }) {
- const isStockholm = plan === stockholmTraining;
- const formTitle = isStockholm ? "Записаться на тренировку" : "Начать сопровождение";
- const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
- const [error, setError] = useState("");
- const submitting = useRef(false);
-
- async function submitApplication(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  if (submitting.current) return;
-  submitting.current = true;
-  setStatus("sending");
-  setError("");
-  const form = new FormData(event.currentTarget);
-  const fallbackError = "Не удалось отправить заявку. Попробуйте ещё раз.";
-  let leadId: unknown;
-  try {
-   const response = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(form.entries())) });
-   const result: { ok?: boolean; leadId?: string; error?: string } | null = await response.json().catch(() => null);
-   if (!response.ok || result?.ok !== true) {
-    setError(typeof result?.error === "string" ? result.error : fallbackError);
-    setStatus("error");
-    submitting.current = false;
-    return;
-   }
-   leadId = result.leadId;
-  } catch {
-   submitting.current = false;
-   setError(fallbackError);
-   setStatus("error");
-   return;
-  }
-  setStatus("success");
-  if (typeof leadId === "string") trackAcceptedLead(leadId);
- }
-
- return <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 px-5 py-6" role="dialog" aria-modal="true" aria-label={isStockholm ? "Заявка на персональную тренировку" : "Заявка на сопровождение"}>
-  <div className="relative max-h-full w-full max-w-md overflow-y-auto bg-white p-7 text-[#171717] shadow-2xl sm:p-9">
-   <button type="button" onClick={onClose} className="absolute right-5 top-5 p-1 text-neutral-500 transition-colors hover:text-black" aria-label="Закрыть форму"><X size={20}/></button>
-   {status === "success" ? <div className="py-10 pr-8"><p className="eyebrow">Заявка отправлена</p><p className="mt-5 text-2xl font-medium leading-8 tracking-[-.04em]">Спасибо! Я свяжусь с вами в течение 24 часов.</p><button type="button" onClick={onClose} className="btn btn-dark mt-9">Закрыть</button></div> : <>
-    <p className="eyebrow pr-6">Заявка · {plan}</p><h2 className="mt-4 text-3xl font-medium tracking-[-.05em]">{formTitle}</h2><p className="mt-3 text-sm leading-6 text-neutral-500">Оставьте контакты — я уточню детали и предложу следующий шаг.</p>
-    <form onSubmit={submitApplication} className="mt-8 space-y-5">
-     <label className="block text-sm font-medium">Имя<input required name="name" autoComplete="name" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
-     <label className="block text-sm font-medium">E-mail<input required name="email" type="email" autoComplete="email" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
-     <label className="block text-sm font-medium">Telegram или WhatsApp<input required name="messenger" autoComplete="tel" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
-     <label className="block text-sm font-medium">Цель <span className="font-normal text-neutral-400">(необязательно)</span><textarea name="goal" rows={3} className="mt-2 w-full resize-none border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
-     <input type="hidden" name="plan" value={plan}/>
-     {status === "error" && <p role="alert" className="text-sm text-red-700">{error}</p>}
-     <button disabled={status === "sending"} className="btn btn-dark w-full disabled:cursor-wait disabled:opacity-60">{status === "sending" ? "Отправляем…" : "Отправить заявку"}</button>
-    </form>
-   </>}
-  </div>
- </div>;
-}
 
 export default function Home() {
  const [open,setOpen]=useState<number|null>(0);
@@ -178,7 +118,11 @@ export default function Home() {
 
   <ClientResults/>
 
-  <section id="about" className="bg-[#f5f5f3] py-20 sm:py-28"><div className="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-20"><div className="relative aspect-[4/5] overflow-hidden bg-neutral-200"><Image src={images.about} alt="Константин Ефремов у тренировочной стойки" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-[52%_38%]"/></div><div><p className="eyebrow">Обо мне</p><h2 className="display mt-5 text-5xl font-semibold sm:text-7xl">Константин<br/>Ефремов</h2><p className="mt-5 text-lg font-medium">Персональный тренер.</p><p className="mt-9 max-w-lg text-base leading-8 text-neutral-600">Я помогаю людям похудеть, укрепить мышцы и стать сильнее с помощью индивидуальных программ тренировок, понятных рекомендаций по питанию и регулярного контроля прогресса.</p><ul className="mt-8 max-w-lg border-t border-neutral-200"><li className="flex gap-3 border-b border-neutral-200 py-3 text-sm leading-6 text-neutral-700"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-neutral-400"/>8 лет в профессиональном спорте — пауэрлифтинг</li><li className="flex gap-3 border-b border-neutral-200 py-3 text-sm leading-6 text-neutral-700"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-neutral-400"/>Более 5 лет опыта работы персональным тренером</li><li className="flex gap-3 border-b border-neutral-200 py-3 text-sm leading-6 text-neutral-700"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-neutral-400"/>Диплом о профессиональной переподготовке в сфере физической культуры и фитнес-аэробики</li></ul><a href="#contact" className="mt-10 inline-flex items-center gap-2 border-b border-black pb-1 text-sm font-semibold">Обсудить вашу цель <ArrowUpRight size={16}/></a></div></div></section>
+  <section id="about" className="bg-[#f5f5f3] py-20 sm:py-28">
+   <TrainerProfile>
+    <a href="#contact" className="mt-10 inline-flex items-center gap-2 border-b border-black pb-1 text-sm font-semibold">Обсудить вашу цель <ArrowUpRight size={16}/></a>
+   </TrainerProfile>
+  </section>
 
   <section className="shell py-28 sm:py-40"><div className="max-w-3xl"><p className="eyebrow">Процесс</p><h2 className="display mt-5 text-5xl font-semibold sm:text-7xl">Чёткий путь<br/>без лишнего.</h2></div><div className="mt-20 border-t border-neutral-200">{["Консультация","Анкета","Фото и замеры","Индивидуальная программа","Еженедельный контроль","Достижение результата"].map((step,i)=><motion.div initial={{opacity:0,x:-16}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{delay:i*.05}} className="group flex items-center justify-between border-b border-neutral-200 py-6 sm:py-8" key={step}><span className="w-14 text-xs text-neutral-400">0{i+1}</span><h3 className="mr-auto text-xl tracking-[-.03em] sm:text-3xl">{step}</h3><ArrowDownRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:translate-y-1" strokeWidth={1.3}/></motion.div>)}</div></section>
 

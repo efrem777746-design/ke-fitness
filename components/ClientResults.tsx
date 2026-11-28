@@ -62,16 +62,17 @@ function ClientCard({ result }: { result: typeof clientResults[number] }) {
   </article>;
 }
 
-export default function ClientResults() {
+export default function ClientResults({ standalone = false }: { standalone?: boolean } = {}) {
   const track = useRef<HTMLDivElement>(null);
   const scroll = (direction: -1 | 1) => track.current?.scrollBy({ left: direction * track.current.clientWidth, behavior: "smooth" });
   const clientArrow = "inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full border border-neutral-300 px-4 text-sm font-semibold transition-colors hover:bg-black hover:text-white";
+  const Heading = standalone ? "h1" : "h2";
 
-  return <section className="shell py-28 sm:py-40">
+  return <section id="results" className={standalone ? "shell py-12 sm:py-20" : "shell py-28 sm:py-40"}>
     <div className="flex items-end justify-between gap-6">
       <div>
         <p className="eyebrow">Результаты</p>
-        <h2 className="display mt-5 text-5xl font-semibold sm:text-7xl">Результаты<br/>моих клиентов</h2>
+        <Heading className="display mt-5 text-5xl font-semibold sm:text-7xl">Результаты<br/>моих клиентов</Heading>
       </div>
       <div role="group" aria-label="Переключение между клиентами" className="hidden shrink-0 gap-2 lg:flex">
         <button type="button" onClick={() => scroll(-1)} className={clientArrow}>
