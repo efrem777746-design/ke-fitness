@@ -8,7 +8,7 @@ import CookiePreferences from "../../../components/CookiePreferences";
 import StockholmBookingButton from "../../../components/StockholmBookingButton";
 import StockholmRates from "../../../components/StockholmRates";
 import TrainerProfile from "../../../components/TrainerProfile";
-import { stockholmServices, stockholmTraining } from "../../../lib/stockholm-training";
+import { stockholmLocations, stockholmServices, stockholmTraining } from "../../../lib/stockholm-training";
 
 const pages = {
   "": { title: stockholmTraining, description: "Индивидуальные тренировки в зале, дома и на улице на русском языке." },
@@ -20,7 +20,7 @@ const pages = {
 } as const;
 
 const questions = [
-  ["Где проходят тренировки?", "В Стокгольме можно заниматься в тренажёрном зале, дома или на улице."],
+  ["Где проходят тренировки?", stockholmLocations],
   ["На каком языке проходят занятия?", "Я провожу тренировки на русском языке."],
   ["С какой целью можно обратиться?", "Можно работать над снижением веса, набором мышечной массы или техникой упражнений. Тренировки индивидуальные."],
   ["Как записаться на тренировку?", "Нажмите «Записаться на тренировку» и оставьте контакты. Я свяжусь с вами, чтобы обсудить детали."],
