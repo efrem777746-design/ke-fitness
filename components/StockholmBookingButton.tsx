@@ -3,17 +3,18 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import ApplicationForm from "./ApplicationForm";
-import { stockholmTraining } from "../lib/stockholm-training";
+import { stockholmRates, stockholmTraining, type StockholmRateId } from "../lib/stockholm-training";
 
-export default function StockholmBookingButton({ label = "Записаться на тренировку" }: { label?: string }) {
+export default function StockholmBookingButton({ label = "Записаться на тренировку", rate }: { label?: string; rate?: StockholmRateId }) {
   const [open, setOpen] = useState(false);
+  const rateTitle = stockholmRates.find((option) => option.id === rate)?.title;
 
   return (
     <>
-      <button type="button" className="btn btn-dark" onClick={() => setOpen(true)}>
+      <button type="button" className="btn btn-dark" aria-label={rateTitle ? `${label}: ${rateTitle}` : undefined} onClick={() => setOpen(true)}>
         {label} <ArrowUpRight size={16} aria-hidden="true" />
       </button>
-      {open && <ApplicationForm plan={stockholmTraining} onClose={() => setOpen(false)} />}
+      {open && <ApplicationForm plan={stockholmTraining} initialRate={rate} onClose={() => setOpen(false)} />}
     </>
   );
 }

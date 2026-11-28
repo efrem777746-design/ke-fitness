@@ -1,16 +1,17 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
 import { trackAcceptedLead } from "../lib/ads-measurement";
-import { stockholmTraining } from "../lib/stockholm-training";
+import { formatStockholmPrice, stockholmRates, stockholmTraining, type StockholmRateId } from "../lib/stockholm-training";
 
-export default function ApplicationForm({ plan, onClose }: { plan: string; onClose?: () => void }) {
+export default function ApplicationForm({ plan, onClose, initialRate }: { plan: string; onClose?: () => void; initialRate?: StockholmRateId }) {
  const isStockholm = plan === stockholmTraining;
  const formTitle = isStockholm ? "Записаться на тренировку" : "Начать сопровождение";
  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
  const [error, setError] = useState("");
  const submitting = useRef(false);
+ const rateFieldId = useId();
 
  async function submitApplication(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
@@ -19,6 +20,16 @@ export default function ApplicationForm({ plan, onClose }: { plan: string; onClo
   setStatus("sending");
   setError("");
   const form = new FormData(event.currentTarget);
+  if (isStockholm) {
+   const rate = stockholmRates.find((option) => option.id === form.get("stockholmRate"));
+   form.delete("stockholmRate");
+   if (rate) {
+    // Preserve the current webhook fields and send the selected rate in the existing message.
+    const selection = `Тариф: ${rate.title} — ${formatStockholmPrice(rate.price)} SEK (${rate.term}).`;
+    const goal = String(form.get("goal") ?? "").trim();
+    form.set("goal", goal ? `${selection}\n\n${goal}` : selection);
+   }
+  }
   const fallbackError = "Не удалось отправить заявку. Попробуйте ещё раз.";
   let leadId: unknown;
   try {
@@ -46,6 +57,13 @@ export default function ApplicationForm({ plan, onClose }: { plan: string; onClo
    {status === "success" ? <div role="status" className="py-10 pr-8"><p className="eyebrow">Заявка отправлена</p><p className="mt-5 text-2xl font-medium leading-8 tracking-[-.04em]">Спасибо! Я свяжусь с вами в течение 24 часов.</p>{onClose && <button type="button" onClick={onClose} className="btn btn-dark mt-9">Закрыть</button>}</div> : <>
     <p className={onClose ? "eyebrow pr-6" : "eyebrow"}>Заявка · {plan}</p>{onClose && <h2 className="mt-4 text-3xl font-medium tracking-[-.05em]">{formTitle}</h2>}<p className="mt-3 text-sm leading-6 text-neutral-500">Оставьте контакты — я уточню детали и предложу следующий шаг.</p>
     <form onSubmit={submitApplication} className="mt-8 space-y-5">
+     {isStockholm && <div>
+      <label htmlFor={rateFieldId} className="block text-sm font-medium">Тариф</label>
+      <select id={rateFieldId} name="stockholmRate" defaultValue={initialRate ?? ""} className="mt-2 w-full border-b border-neutral-300 bg-white py-3 text-sm outline-none transition-colors focus:border-black">
+       <option value="">Без выбора тарифа</option>
+       {stockholmRates.map((rate) => <option key={rate.id} value={rate.id}>{rate.title} — {formatStockholmPrice(rate.price)} SEK</option>)}
+      </select>
+     </div>}
      <label className="block text-sm font-medium">Имя<input required name="name" autoComplete="name" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
      <label className="block text-sm font-medium">E-mail<input required name="email" type="email" autoComplete="email" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
      <label className="block text-sm font-medium">Telegram или WhatsApp<input required name="messenger" autoComplete="tel" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>

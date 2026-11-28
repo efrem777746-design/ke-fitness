@@ -6,12 +6,13 @@ import ApplicationForm from "../../../components/ApplicationForm";
 import ClientResults from "../../../components/ClientResults";
 import CookiePreferences from "../../../components/CookiePreferences";
 import StockholmBookingButton from "../../../components/StockholmBookingButton";
+import StockholmRates from "../../../components/StockholmRates";
 import TrainerProfile from "../../../components/TrainerProfile";
 import { stockholmServices, stockholmTraining } from "../../../lib/stockholm-training";
 
 const pages = {
   "": { title: stockholmTraining, description: "Индивидуальные тренировки в зале, дома и на улице на русском языке." },
-  stoimost: { title: "Стоимость очных тренировок", description: "Как уточнить стоимость персональных тренировок в Стокгольме у тренера." },
+  stoimost: { title: "Стоимость очных тренировок", description: "Цены на разовую персональную тренировку и пакеты из 8 и 12 занятий в Стокгольме." },
   rezultaty: { title: "Результаты моих клиентов", description: "Фотографии из галереи результатов клиентов KE Fitness." },
   "o-trenere": { title: "Константин Ефремов — персональный тренер", description: "Опыт, спорт и профессиональное образование тренера KE Fitness." },
   voprosy: { title: "Частые вопросы о тренировках", description: "Где проходят очные занятия в Стокгольме и на каком языке." },
@@ -56,29 +57,32 @@ function TopicContent({ topic }: { topic: Topic }) {
   switch (topic) {
     case "":
       return (
-        <section className="shell grid items-start gap-10 py-12 sm:py-20 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <Title>{stockholmTraining}</Title>
-            <div className="mt-8"><StockholmBookingButton /></div>
+        <section className="shell py-12 sm:py-20">
+          <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <Title>{stockholmTraining}</Title>
+              <div className="mt-8"><StockholmBookingButton /></div>
+            </div>
+            <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
+              {stockholmServices.map((service) => (
+                <li key={service} className="flex items-start gap-3 py-4 text-base leading-6 text-neutral-700">
+                  <Check size={17} strokeWidth={1.6} className="mt-1 shrink-0" aria-hidden="true" />
+                  {service}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
-            {stockholmServices.map((service) => (
-              <li key={service} className="flex items-start gap-3 py-4 text-base leading-6 text-neutral-700">
-                <Check size={17} strokeWidth={1.6} className="mt-1 shrink-0" aria-hidden="true" />
-                {service}
-              </li>
-            ))}
-          </ul>
+          <div id="stockholm-prices" className="mt-12 sm:mt-16">
+            <h2 className="mb-6 text-2xl font-semibold tracking-[-.035em] sm:text-3xl">Стоимость очных тренировок</h2>
+            <StockholmRates />
+          </div>
         </section>
       );
     case "stoimost":
       return (
         <section className="shell py-12 sm:py-20">
           <Title>Стоимость очных тренировок в Стокгольме</Title>
-          <p className="mt-7 max-w-lg text-base leading-7 text-neutral-700">
-            Цены на очные занятия на сайте не опубликованы. Оставьте контакты, чтобы уточнить стоимость у тренера. Если уже знаете, где хотите заниматься — в зале, дома или на улице — укажите это в заявке.
-          </p>
-          <div className="mt-8"><StockholmBookingButton label="Уточнить стоимость" /></div>
+          <div className="mt-8 sm:mt-12"><StockholmRates heading="h2" /></div>
         </section>
       );
     case "rezultaty":

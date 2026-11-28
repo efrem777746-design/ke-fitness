@@ -4,6 +4,7 @@ import Image from "next/image";
 import ApplicationForm from "../components/ApplicationForm";
 import ClientResults from "../components/ClientResults";
 import CookiePreferences from "../components/CookiePreferences";
+import StockholmRates from "../components/StockholmRates";
 import TrainerProfile from "../components/TrainerProfile";
 import { trackContactClick } from "../lib/ads-measurement";
 import { stockholmServices, stockholmTraining } from "../lib/stockholm-training";
@@ -109,6 +110,10 @@ export default function Home() {
       </li>
      ))}
     </ul>
+   </div>
+   <div id="stockholm-prices" className="shell mt-12 sm:mt-16">
+    <h3 className="mb-6 text-2xl font-semibold tracking-[-.035em] sm:text-3xl">Стоимость очных тренировок</h3>
+    <StockholmRates heading="h4" />
    </div>
   </section>
 
