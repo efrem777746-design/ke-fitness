@@ -76,14 +76,11 @@ export default function Home() {
        Индивидуальные программы тренировок и питания с постоянной поддержкой — независимо от страны проживания.
       </motion.p>
       <motion.div variants={rise} transition={{ duration: .7 }} className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3 md:mt-8">
-       <a className="btn btn-light !px-4" href="#contact">Начать онлайн сопровождение <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" /></a>
+       <a className="btn btn-light !px-4" href="#plans">Начать онлайн сопровождение <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" /></a>
        <a className="btn !px-3 border border-white/45 text-center leading-tight hover:bg-white/10" href="#stockholm">
         {stockholmTraining} <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" />
        </a>
       </motion.div>
-      <motion.a variants={rise} transition={{ duration: .7 }} className="mt-2 inline-flex min-h-11 items-center text-sm text-white/75 underline underline-offset-4 hover:text-white md:mt-3" href="#plans">
-       Посмотреть тарифы онлайн-сопровождения
-      </motion.a>
      </motion.div>
      <div className="relative h-[clamp(13.5rem,65vw,23rem)] overflow-hidden rounded-2xl bg-neutral-900 md:h-[clamp(26rem,58vw,37rem)] lg:h-[min(74svh,41rem)]">
       <Image src={images.hero} alt="Константин Ефремов в тренировочном зале" fill priority sizes="(min-width: 1280px) 540px, (min-width: 768px) 45vw, calc(100vw - 40px)" className="object-cover object-[50%_66%] md:object-[50%_61%]" />
