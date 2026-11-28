@@ -5,9 +5,10 @@ import { X } from "lucide-react";
 import { trackAcceptedLead } from "../lib/ads-measurement";
 import { formatStockholmPrice, stockholmRates, stockholmTraining, type StockholmRateId } from "../lib/stockholm-training";
 
-export default function ApplicationForm({ plan, onClose, initialRate }: { plan: string; onClose?: () => void; initialRate?: StockholmRateId }) {
+export default function ApplicationForm({ plan, onClose, initialRate, requestTitle }: { plan: string; onClose?: () => void; initialRate?: StockholmRateId; requestTitle?: string }) {
  const isStockholm = plan === stockholmTraining;
- const formTitle = isStockholm ? "Записаться на тренировку" : "Начать сопровождение";
+ const formTitle = requestTitle ?? (isStockholm ? "Записаться на тренировку" : "Начать сопровождение");
+ const dialogLabel = requestTitle ?? (isStockholm ? "Заявка на персональную тренировку" : "Заявка на сопровождение");
  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
  const [error, setError] = useState("");
  const submitting = useRef(false);
@@ -77,7 +78,7 @@ export default function ApplicationForm({ plan, onClose, initialRate }: { plan: 
 
  if (!onClose) return <div className="w-full max-w-xl border border-neutral-200 bg-white p-6 text-[#171717] sm:p-9">{fields}</div>;
 
- return <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 px-5 py-6" role="dialog" aria-modal="true" aria-label={isStockholm ? "Заявка на персональную тренировку" : "Заявка на сопровождение"}>
+ return <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 px-5 py-6" role="dialog" aria-modal="true" aria-label={dialogLabel}>
   <div className="relative max-h-full w-full max-w-md overflow-y-auto bg-white p-7 text-[#171717] shadow-2xl sm:p-9">{fields}</div>
  </div>;
 }

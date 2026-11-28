@@ -47,11 +47,16 @@ const plans = [
   },
 ];
 const faqs = [["Можно ли заниматься дома?","Да. Программа учитывает ваше оборудование: от тренировок с собственным весом до полноценного зала."],["Подходит ли сопровождение новичкам?","Да. Нагрузка и объяснения подстраиваются под ваш текущий опыт, поэтому начинать можно без подготовки."],["Нужно ли считать калории?","Не всегда. Мы выбираем формат, который помогает стабильно двигаться к цели и не перегружает повседневную жизнь."],["Как происходит общение?","Основная связь — в мессенджере. Вы отправляете отчёты и вопросы, а я даю обратную связь в согласованном формате."],["Как быстро я получу программу?","После консультации, анкеты, фото и замеров подготовка программы обычно занимает несколько рабочих дней."]];
+const programOffers = [
+  { name: "Программа тренировок", price: 500, requestTitle: "Заявка на программу тренировок", description: "Программа упражнений с учётом вашей цели и доступного оборудования." },
+  { name: "План питания", price: 500, requestTitle: "Заявка на план питания", description: "План питания с учётом вашей цели и привычного режима." },
+];
 const rise = { hidden:{opacity:0,y:22}, show:{opacity:1,y:0} };
 
 export default function Home() {
  const [open,setOpen]=useState<number|null>(0);
  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+ const selectedOffer = programOffers.find((offer) => offer.name === selectedPlan);
  return <main
   onClickCapture={(event) => trackContactClick(event.target)}
   onAuxClickCapture={(event) => { if (event.button === 1) trackContactClick(event.target); }}
@@ -79,6 +84,9 @@ export default function Home() {
        <a className="btn btn-light !px-4" href="#plans">Начать онлайн сопровождение <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" /></a>
        <a className="btn !px-3 border border-white/45 text-center leading-tight hover:bg-white/10" href="#stockholm">
         {stockholmTraining} <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" />
+       </a>
+       <a className="btn !px-3 border border-white/45 text-center leading-tight hover:bg-white/10" href="#programs">
+        Программы тренировок и план питания <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" />
        </a>
       </motion.div>
      </motion.div>
@@ -173,6 +181,29 @@ export default function Home() {
    </div>
   </section>
 
+  <section id="programs" aria-labelledby="programs-title" className="border-b border-neutral-200 bg-[#f5f5f3] py-20 sm:py-28">
+   <div className="shell">
+    <p className="eyebrow">Отдельные услуги</p>
+    <h2 id="programs-title" className="display mt-5 max-w-3xl text-4xl font-semibold sm:text-6xl">Программы тренировок и план питания</h2>
+    <p className="mt-6 text-base leading-7 text-neutral-600">Каждую услугу можно заказать отдельно, без онлайн-сопровождения.</p>
+    <div className="mt-9 grid gap-4 sm:mt-12 sm:grid-cols-2">
+     {programOffers.map((offer) => (
+      <article key={offer.name} className="flex flex-col items-start rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
+       <h3 className="text-xl font-medium tracking-[-.03em]">{offer.name}</h3>
+       <p className="mt-5 flex items-baseline gap-2">
+        <span className="text-4xl font-semibold tracking-[-.055em]">{offer.price}</span>
+        <span className="text-sm font-medium">SEK</span>
+       </p>
+       <p className="mb-6 mt-3 max-w-sm text-sm leading-6 text-neutral-600">{offer.description}</p>
+       <button type="button" aria-label={`Оставить заявку: ${offer.name}`} onClick={() => setSelectedPlan(offer.name)} className="btn btn-dark mt-auto">
+        Оставить заявку <ArrowUpRight size={16} aria-hidden="true"/>
+       </button>
+      </article>
+     ))}
+    </div>
+   </div>
+  </section>
+
   <section className="shell py-28 sm:py-40"><div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]"><div><p className="eyebrow">FAQ</p><h2 className="display mt-5 text-5xl font-semibold sm:text-7xl">Частые<br/>вопросы.</h2></div><div className="border-t border-neutral-200">{faqs.map(([q,a],i)=><div className="border-b border-neutral-200" key={q}><button onClick={()=>setOpen(open===i?null:i)} className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg tracking-[-.025em] sm:text-xl"><span>{q}</span><ChevronDown className={`h-5 w-5 shrink-0 transition-transform ${open===i?"rotate-180":""}`}/></button><AnimatePresence>{open===i&&<motion.div initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} className="overflow-hidden"><p className="max-w-xl pb-6 text-sm leading-7 text-neutral-500">{a}</p></motion.div>}</AnimatePresence></div>)}</div></div></section>
 
   <section id="contact" className="bg-black text-white">
@@ -210,6 +241,6 @@ export default function Home() {
     </div>
    </div>
   </section>
-  {selectedPlan && <ApplicationForm plan={selectedPlan} onClose={() => setSelectedPlan(null)}/>}
+  {selectedPlan && <ApplicationForm plan={selectedPlan} requestTitle={selectedOffer?.requestTitle} onClose={() => setSelectedPlan(null)}/>}
  </main>;
 }
