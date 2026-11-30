@@ -48,8 +48,8 @@ const plans = [
 ];
 const faqs = [["Можно ли заниматься дома?","Да. Программа учитывает ваше оборудование: от тренировок с собственным весом до полноценного зала."],["Подходит ли сопровождение новичкам?","Да. Нагрузка и объяснения подстраиваются под ваш текущий опыт, поэтому начинать можно без подготовки."],["Нужно ли считать калории?","Не всегда. Мы выбираем формат, который помогает стабильно двигаться к цели и не перегружает повседневную жизнь."],["Как происходит общение?","Основная связь — в мессенджере. Вы отправляете отчёты и вопросы, а я даю обратную связь в согласованном формате."],["Как быстро я получу программу?","После консультации, анкеты, фото и замеров подготовка программы обычно занимает несколько рабочих дней."]];
 const programOffers = [
-  { name: "Программа тренировок", price: 500, requestTitle: "Заявка на программу тренировок", description: "Программа упражнений с учётом вашей цели и доступного оборудования." },
-  { name: "План питания", price: 500, requestTitle: "Заявка на план питания", description: "План питания с учётом вашей цели и привычного режима." },
+  { name: "Программа тренировок", price: 50, requestTitle: "Заявка на программу тренировок", description: "Программа упражнений с учётом вашей цели и доступного оборудования." },
+  { name: "План питания", price: 50, requestTitle: "Заявка на план питания", description: "План питания с учётом вашей цели и привычного режима." },
 ];
 const rise = { hidden:{opacity:0,y:22}, show:{opacity:1,y:0} };
 
@@ -192,7 +192,7 @@ export default function Home() {
        <h3 className="text-xl font-medium tracking-[-.03em]">{offer.name}</h3>
        <p className="mt-5 flex items-baseline gap-2">
         <span className="text-4xl font-semibold tracking-[-.055em]">{offer.price}</span>
-        <span className="text-sm font-medium">SEK</span>
+        <span className="text-sm font-medium">€</span>
        </p>
        <p className="mb-6 mt-3 max-w-sm text-sm leading-6 text-neutral-600">{offer.description}</p>
        <button type="button" aria-label={`Оставить заявку: ${offer.name}`} onClick={() => setSelectedPlan(offer.name)} className="btn btn-dark mt-auto">
