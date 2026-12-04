@@ -82,10 +82,10 @@ export default function Home() {
       </motion.p>
       <motion.div variants={rise} transition={{ duration: .7 }} className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3 md:mt-8">
        <a className="btn btn-light !px-4" href="#plans">Начать онлайн сопровождение <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" /></a>
-       <a className="btn !px-3 border border-white/45 text-center leading-tight hover:bg-white/10" href="#stockholm">
+       <a className="btn !px-3 border border-[#b3b3b3] bg-[#b3b3b3] text-center leading-tight text-[#171717] hover:bg-[#c8c8c8]" href="#stockholm">
         {stockholmTraining} <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" />
        </a>
-       <a className="btn !px-3 border border-white/45 text-center leading-tight hover:bg-white/10" href="#programs">
+       <a className="btn !px-3 border border-white/45 bg-black text-center leading-tight text-white hover:bg-neutral-900" href="#programs">
         Программы тренировок и план питания <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" />
        </a>
       </motion.div>
