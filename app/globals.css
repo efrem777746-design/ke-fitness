@@ -14,5 +14,4 @@ button { font:inherit; }
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 22px; border-radius:999px; font-size:14px; font-weight:600; transition:transform .25s,background .25s,color .25s,border-color .25s; }
 .btn:hover { transform:translateY(-2px); }
 .btn-dark { background:#171717; color:white; border:1px solid #171717; }.btn-light { background:white; color:#171717; border:1px solid #d8d8d8; }
-.grid-line { background-image:linear-gradient(to right,transparent 0,transparent calc(100% - 1px),rgba(18,18,18,.08) calc(100% - 1px)); background-size:25% 100%; }
-@media(max-width:640px){ .shell{padding:0 20px}.grid-line{background-image:none}.display{letter-spacing:-.06em} }
+@media(max-width:640px){ .shell{padding:0 20px}.display{letter-spacing:-.06em} }
