@@ -11,6 +11,8 @@ export default function ApplicationForm({ plan, onClose, initialRate, requestTit
  const dialogLabel = requestTitle ?? (isStockholm ? "Заявка на персональную тренировку" : "Заявка на сопровождение");
  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
  const [error, setError] = useState("");
+ const [contactMethod, setContactMethod] = useState<"messenger" | "email">("messenger");
+ const contactMethodId = useId();
  const submitting = useRef(false);
  const rateFieldId = useId();
 
@@ -23,13 +25,16 @@ export default function ApplicationForm({ plan, onClose, initialRate, requestTit
   const form = new FormData(event.currentTarget);
   if (isStockholm) {
    const rate = stockholmRates.find((option) => option.id === form.get("stockholmRate"));
+   const district = String(form.get("stockholmDistrict") ?? "").trim();
    form.delete("stockholmRate");
-   if (rate) {
-    // Preserve the current webhook fields and send the selected rate in the existing message.
-    const selection = `Тариф: ${rate.title} — ${formatStockholmPrice(rate.price)} SEK (${rate.term}).`;
-    const goal = String(form.get("goal") ?? "").trim();
-    form.set("goal", goal ? `${selection}\n\n${goal}` : selection);
-   }
+   form.delete("stockholmDistrict");
+   // Preserve the webhook format: include the district and rate in the existing message.
+   const selection = rate ? `Тариф: ${rate.title} — ${formatStockholmPrice(rate.price)} SEK (${rate.term}).` : "";
+   const goal = String(form.get("goal") ?? "").trim();
+   form.set("goal", [selection, district ? `Район: ${district}` : "", goal].filter(Boolean).join("\n\n"));
+  }
+  for (const contact of ["email", "messenger"]) {
+   if (!form.has(contact)) form.set(contact, "");
   }
   const fallbackError = "Не удалось отправить заявку. Попробуйте ещё раз.";
   let leadId: unknown;
@@ -56,7 +61,7 @@ export default function ApplicationForm({ plan, onClose, initialRate, requestTit
  const fields = <>
    {onClose && <button type="button" onClick={onClose} className="absolute right-5 top-5 p-1 text-neutral-500 transition-colors hover:text-black" aria-label="Закрыть форму"><X size={20}/></button>}
    {status === "success" ? <div role="status" className="py-10 pr-8"><p className="eyebrow">Заявка отправлена</p><p className="mt-5 text-2xl font-medium leading-8 tracking-[-.04em]">Спасибо! Я свяжусь с вами в течение 24 часов.</p>{onClose && <button type="button" onClick={onClose} className="btn btn-dark mt-9">Закрыть</button>}</div> : <>
-    <p className={onClose ? "eyebrow pr-6" : "eyebrow"}>Заявка · {plan}</p>{onClose && <h2 className="mt-4 text-3xl font-medium tracking-[-.05em]">{formTitle}</h2>}<p className="mt-3 text-sm leading-6 text-neutral-500">Оставьте контакты — я уточню детали и предложу следующий шаг.</p>
+    <p className={onClose ? "eyebrow pr-6" : "eyebrow"}>Заявка · {plan}</p>{onClose && <h2 className="mt-4 text-3xl font-medium tracking-[-.05em]">{formTitle}</h2>}<p className="mt-3 text-sm leading-6 text-neutral-500">{isStockholm ? "Оставьте один контакт. Я пришлю варианты залов и предложу свободное время." : "Оставьте один контакт. Я уточню вашу цель и предложу подходящий формат."}</p>
     <form onSubmit={submitApplication} className="mt-8 space-y-5">
      {isStockholm && <div>
       <label htmlFor={rateFieldId} className="block text-sm font-medium">Тариф</label>
@@ -66,8 +71,17 @@ export default function ApplicationForm({ plan, onClose, initialRate, requestTit
       </select>
      </div>}
      <label className="block text-sm font-medium">Имя<input required name="name" autoComplete="name" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
-     <label className="block text-sm font-medium">E-mail<input required name="email" type="email" autoComplete="email" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
-     <label className="block text-sm font-medium">Telegram или WhatsApp<input required name="messenger" autoComplete="tel" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
+     <div>
+      <label htmlFor={contactMethodId} className="block text-sm font-medium">Как с вами связаться?</label>
+      <select id={contactMethodId} value={contactMethod} onChange={(event) => setContactMethod(event.target.value === "email" ? "email" : "messenger")} className="mt-2 w-full border-b border-neutral-300 bg-white py-3 text-sm outline-none transition-colors focus:border-black">
+       <option value="messenger">Telegram или WhatsApp</option>
+       <option value="email">E-mail</option>
+      </select>
+     </div>
+     {contactMethod === "email"
+      ? <label className="block text-sm font-medium">Ваш e-mail<input key="email" required name="email" type="email" autoComplete="email" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
+      : <label className="block text-sm font-medium">Ваш Telegram или WhatsApp<input key="messenger" required name="messenger" placeholder="@имя или номер с кодом страны" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>}
+     {isStockholm && <label className="block text-sm font-medium">Удобный район <span className="font-normal text-neutral-400">(необязательно)</span><input name="stockholmDistrict" maxLength={100} className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>}
      <label className="block text-sm font-medium">Цель <span className="font-normal text-neutral-400">(необязательно)</span><textarea name="goal" rows={3} className="mt-2 w-full resize-none border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
      <input type="hidden" name="plan" value={plan}/>
      {status === "error" && <p role="alert" className="text-sm text-red-700">{error}</p>}

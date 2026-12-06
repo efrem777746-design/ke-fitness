@@ -1,12 +1,27 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 
-type Lead = { name?: string; email?: string; messenger?: string; goal?: string; plan?: string };
+const stringField = (value: unknown) => typeof value === "string" ? value.trim() : "";
 
 export async function POST(request: Request) {
-  const lead = await request.json() as Lead;
-  if (!lead.name || !lead.email || !lead.messenger || !lead.plan) {
+  const input: unknown = await request.json().catch(() => null);
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
     return NextResponse.json({ error: "Заполните обязательные поля формы." }, { status: 400 });
+  }
+  const fields = input as Record<string, unknown>;
+  // Keep all existing webhook keys, including the empty alternative contact.
+  const lead = {
+    name: stringField(fields.name),
+    email: stringField(fields.email),
+    messenger: stringField(fields.messenger),
+    goal: stringField(fields.goal),
+    plan: stringField(fields.plan),
+  };
+  if (!lead.name || !lead.plan || (!lead.email && !lead.messenger)) {
+    return NextResponse.json({ error: "Укажите имя и один способ связи." }, { status: 400 });
+  }
+  if (lead.email && !/^[^\s@]+@[^\s@]+$/.test(lead.email)) {
+    return NextResponse.json({ error: "Проверьте адрес e-mail." }, { status: 400 });
   }
 
   // Keep the UI decoupled from delivery: configure any automation service here later.
