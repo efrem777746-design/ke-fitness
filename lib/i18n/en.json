@@ -304,5 +304,25 @@
     "help": "Google’s cookie policy",
     "deny": "Decline",
     "allow": "Allow measurement"
+  },
+  "modes": {
+    "onlineAudience": "For those who want regular check-ins, technique corrections and support from an online coach.",
+    "onlineTitle": "Online coaching",
+    "onlinePrices": "Online coaching prices",
+    "onlineQuestions": "Online coaching FAQs",
+    "onlineApply": "Request online coaching",
+    "onlineAction": "Choose a plan",
+    "onlineMessage": "Hello! I’d like to discuss online coaching.",
+    "stockholmMessage": "Hello! I’d like to discuss personal training in Stockholm or online coaching.",
+    "tbilisi": {
+      "title": "Personal training in Tbilisi",
+      "city": "Tbilisi",
+      "intro": "A one-to-one training session with Konstantin Efremov in Tbilisi.",
+      "form": "Leave one way to reach you so we can discuss personal training in Tbilisi.",
+      "priceHeading": "In-person training prices in Tbilisi",
+      "askPrice": "Send a request to ask about the price of a session.",
+      "where": "Where do sessions take place in Tbilisi?",
+      "message": "Hello! I’d like to discuss personal training in Tbilisi or online coaching."
+    }
   }
 }
