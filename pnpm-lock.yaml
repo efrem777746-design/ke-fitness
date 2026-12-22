@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/noto-sans-georgian':
+        specifier: 5.3.2
+        version: 5.3.2
       framer-motion:
         specifier: ^12.0.0
         version: 12.42.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -54,6 +57,9 @@ packages:
 
   '@emnapi/runtime@1.11.2':
     resolution: {integrity: sha512-kyOl3X0DuTiT1h2ft8r2fYO8JYtU9a9Xis/zBSiGArNaagCOWx90N1k2wxp18czFDH+OgcWGb5ZP/XMt3dcyPA==}
+
+  '@fontsource-variable/noto-sans-georgian@5.3.2':
+    resolution: {integrity: sha512-tEu2tl0RVLbN2TgqYzsxDDi6E2zqVpv/04kFGRxGpjSNEPcN8qnaskXD0b8zJyWpEx1vV1nANlY0stfHcki8xQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -729,6 +735,8 @@ snapshots:
     dependencies:
       tslib: 2.8.1
     optional: true
+
+  '@fontsource-variable/noto-sans-georgian@5.3.2': {}
 
   '@img/colour@1.1.0':
     optional: true

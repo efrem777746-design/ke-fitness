@@ -1,0 +1,308 @@
+{
+  "language": "Language",
+  "meta": {
+    "title": "KE Fitness — Personal online coaching",
+    "description": "Personalised training and nutrition plans with ongoing support."
+  },
+  "contact": "Get in touch",
+  "hero": {
+    "trainer": "Konstantin Efremov · Personal trainer",
+    "slogan": [
+      "Train Smart.",
+      "Get Results."
+    ],
+    "intro": "Personalised training and nutrition plans with ongoing support, wherever you live.",
+    "online": "Start online coaching",
+    "alt": "Konstantin Efremov at the gym"
+  },
+  "inRussian": "All training sessions and consultations are in Russian.",
+  "stockholm": {
+    "title": "Personal training in Stockholm",
+    "city": "Stockholm",
+    "book": "Book a session",
+    "services": [
+      "I can train you at home, outdoors or at the gym. We usually meet at a Fitness24Seven gym in an area that suits you. Another gym works too if you can arrange access for me.",
+      "Weight loss and muscle gain.",
+      "Coaching on proper exercise technique.",
+      "An approach tailored to you."
+    ],
+    "prices": "In-person training prices",
+    "rates": {
+      "single": {
+        "title": "Single session",
+        "term": "One session",
+        "short": "1 session"
+      },
+      "pack-8": {
+        "title": "8-session package",
+        "term": "Valid for 1 month",
+        "short": "8 sessions"
+      },
+      "pack-12": {
+        "title": "12-session package",
+        "term": "Valid for 1 month",
+        "short": "12 sessions"
+      }
+    },
+    "priceHeading": "In-person training prices in Stockholm",
+    "faqHeading": "In-person training FAQs",
+    "bookingIntro": "A one-to-one training session with Konstantin Efremov in Stockholm.",
+    "where": "Where do we train?",
+    "language": "What language do you coach in?",
+    "questions": [
+      [
+        "What can you help me with?",
+        "We can work on losing weight, building muscle or improving your exercise technique. Each session is tailored to you."
+      ],
+      [
+        "How do I book a session?",
+        "Select “Book a session” and leave your contact details. I’ll get in touch to discuss the details."
+      ]
+    ]
+  },
+  "pages": {
+    "stockholm": {
+      "title": "Personal training in Stockholm",
+      "description": "One-to-one training in Russian at the gym, at home or outdoors."
+    },
+    "stoimost": {
+      "title": "In-person training prices",
+      "description": "Prices for single personal training sessions and packages of 8 or 12 sessions in Stockholm."
+    },
+    "rezultaty": {
+      "title": "My clients’ results",
+      "description": "Photos from the KE Fitness client results gallery."
+    },
+    "o-trenere": {
+      "title": "Konstantin Efremov — Personal trainer",
+      "description": "Learn about your KE Fitness trainer’s coaching experience, sporting background and qualifications."
+    },
+    "voprosy": {
+      "title": "Training FAQs",
+      "description": "Where in-person sessions take place in Stockholm and which language is used."
+    },
+    "zapis": {
+      "title": "Book a session",
+      "description": "Request an in-person training session in Stockholm."
+    }
+  },
+  "approach": {
+    "label": "My approach",
+    "title": [
+      "A plan that fits",
+      "your life."
+    ],
+    "intro": "No one-size-fits-all routines. We start with your goal, your schedule and your current fitness level, then make steady progress one step at a time.",
+    "benefits": [
+      [
+        "Personalised training",
+        "Your workouts are built around your goal, schedule and the equipment you have."
+      ],
+      [
+        "Nutrition guidance",
+        "A clear approach to eating, without extremes or quick fixes."
+      ],
+      [
+        "Progress tracking",
+        "We track changes and base our decisions on data, not guesswork."
+      ],
+      [
+        "Technique feedback",
+        "I review your exercise videos to help you move more safely and precisely."
+      ],
+      [
+        "Ongoing support",
+        "You can reach me between check-ins if you need help with your programme."
+      ],
+      [
+        "Plan adjustments",
+        "I regularly adjust your training load and nutrition as your circumstances and results change."
+      ]
+    ]
+  },
+  "results": {
+    "label": "Results",
+    "title": [
+      "My clients’",
+      "results"
+    ],
+    "switch": "Browse clients",
+    "prev": "Previous clients",
+    "next": "Next clients",
+    "swipe": "Swipe left to see the next client",
+    "cards": "Client cards",
+    "result": "Results for client",
+    "photos": "Photos of client",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "photo": "Photo"
+  },
+  "about": {
+    "label": "About me",
+    "name": [
+      "Konstantin",
+      "Efremov"
+    ],
+    "role": "Personal trainer.",
+    "bio": "I help people lose weight, strengthen their muscles and get stronger with personalised training programmes, clear nutrition guidance and regular progress reviews.",
+    "facts": [
+      "8 years in professional sport as a powerlifter",
+      "Over 5 years of experience as a personal trainer",
+      "Diploma in professional retraining in physical education and fitness aerobics"
+    ],
+    "alt": "Konstantin Efremov by a squat rack",
+    "discuss": "Let’s discuss your goal"
+  },
+  "process": {
+    "label": "How it works",
+    "title": [
+      "A clear path,",
+      "step by step."
+    ],
+    "steps": [
+      "Consultation",
+      "Questionnaire",
+      "Photos and measurements",
+      "Personalised programme",
+      "Weekly check-ins",
+      "Reaching your goal"
+    ]
+  },
+  "online": {
+    "label": "Online coaching",
+    "title": [
+      "Choose your",
+      "coaching plan."
+    ],
+    "intro": "Every plan is tailored to you. Start with the level of support that suits you now.",
+    "popular": "Most popular",
+    "start": {
+      "name": "Starter",
+      "period": "/ month",
+      "audience": "For those who know the basics of exercise technique and want an affordable, structured plan from a coach.",
+      "items": [
+        "Personalised training and nutrition plan",
+        "Adjustments every two weeks",
+        "Answers to your questions in chat"
+      ]
+    },
+    "full": {
+      "name": "Full coaching",
+      "period": "/ month",
+      "audience": "For those who want regular check-ins, technique corrections and support without the extra cost of in-person sessions.",
+      "items": [
+        "Training programme",
+        "Nutrition plan",
+        "Video feedback on exercise technique",
+        "Weekly reports",
+        "Ongoing support via WhatsApp"
+      ]
+    },
+    "quarter": {
+      "name": "3-month package",
+      "period": "for 3 months",
+      "items": [
+        "Everything in Full coaching",
+        "A fixed price for the full quarter"
+      ]
+    }
+  },
+  "choose": "Choose plan",
+  "programs": {
+    "label": "Individual services",
+    "title": "Training programmes and nutrition plans",
+    "intro": "You can order either service separately, without online coaching.",
+    "workout": {
+      "name": "Training programme",
+      "requestTitle": "Request a training programme",
+      "description": "An exercise programme tailored to your goal and the equipment you have."
+    },
+    "nutrition": {
+      "name": "Nutrition plan",
+      "requestTitle": "Request a nutrition plan",
+      "description": "A nutrition plan based on your goal and daily routine."
+    },
+    "request": "Send a request"
+  },
+  "faq": {
+    "label": "FAQ",
+    "title": [
+      "Frequently asked",
+      "questions."
+    ],
+    "items": [
+      [
+        "Can I train at home?",
+        "Yes. The programme is designed around what you have available, from bodyweight exercises to a fully equipped gym."
+      ],
+      [
+        "Is coaching suitable for beginners?",
+        "Yes. I adapt the training load and instructions to your experience, so you can start without any prior training."
+      ],
+      [
+        "Do I need to count calories?",
+        "Not always. We choose an approach that helps you make steady progress without complicating your daily routine."
+      ],
+      [
+        "How do we stay in touch?",
+        "We mainly use a messaging app. You send me your reports and questions, and I give feedback in the format we agree on."
+      ],
+      [
+        "How soon will I receive my programme?",
+        "After our consultation, once I have your questionnaire, photos and measurements, it usually takes a few working days to prepare your programme."
+      ]
+    ]
+  },
+  "footer": {
+    "world": "Online · Worldwide",
+    "label": "Next step",
+    "title": [
+      "Ready to",
+      "get started?"
+    ],
+    "intro": "Message me using your preferred app. At our first consultation, we’ll discuss your goal, your circumstances and the type of coaching that suits you.",
+    "alt": "Konstantin Efremov coaching a client at the gym",
+    "email": "Email"
+  },
+  "form": {
+    "start": "Start coaching",
+    "training": "Personal training request",
+    "coaching": "Coaching request",
+    "closeForm": "Close form",
+    "sent": "Request sent",
+    "thanks": "Thank you! I’ll contact you within 24 hours.",
+    "close": "Close",
+    "request": "Request",
+    "localIntro": "Leave one way to reach you. I’ll send you gym options and suggest available times.",
+    "onlineIntro": "Leave one way to reach you. I’ll ask about your goal and suggest a suitable option.",
+    "rate": "Plan",
+    "noRate": "No plan selected",
+    "name": "Name",
+    "method": "How can I reach you?",
+    "messenger": "Telegram or WhatsApp",
+    "email": "Email",
+    "yourEmail": "Your email address",
+    "yourMessenger": "Your Telegram or WhatsApp",
+    "placeholder": "@user or phone (+country code)",
+    "district": "Preferred area",
+    "optional": "(optional)",
+    "goal": "Goal",
+    "sending": "Sending…",
+    "submit": "Send request",
+    "required": "Please fill in the required fields.",
+    "missing": "Enter your name and one way to contact you.",
+    "invalid": "Check your email address.",
+    "unavailable": "Requests are not yet enabled.",
+    "failure": "Couldn’t send your request. Please try again."
+  },
+  "cookie": {
+    "title": "Cookie settings",
+    "intro": "With your permission, this site uses cookies and tells Google Ads which ad click led to a successful request. You can change your choice at the bottom of the page.",
+    "more": "More about cookies",
+    "before": "Your choice is saved in this browser for up to 180 days. If you agree, Google Ads may use first-party cookies with the prefix",
+    "after": "(usually for up to 90 days) to store ad click IDs. Google receives technical data, including your IP address, click details and confirmation of a successful request. Your contact details and the contents of your request are not sent to Google Ads. For details on third-party cookies and retention periods, see",
+    "help": "Google’s cookie policy",
+    "deny": "Decline",
+    "allow": "Allow measurement"
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "./Language";
 import { useEffect, useRef, useState } from "react";
 import {
   isMeasurementConsentChange,
@@ -8,6 +9,7 @@ import {
 } from "../lib/ads-measurement";
 
 export default function CookiePreferences() {
+  const { locale, t: { cookie } } = useLanguage();
   const [open, setOpen] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
   const settingsButton = useRef<HTMLButtonElement>(null);
@@ -50,7 +52,7 @@ export default function CookiePreferences() {
           }
         }}
       >
-        Настройки cookies
+        {cookie.title}
       </button>
       <section
         id="cookie-preferences"
@@ -59,27 +61,23 @@ export default function CookiePreferences() {
         className="fixed inset-x-3 bottom-3 z-40 mx-auto max-h-[75dvh] max-w-2xl overflow-y-auto rounded-xl border border-neutral-200 bg-white p-3.5 text-[#171717] shadow-lg sm:inset-x-4 sm:bottom-4 sm:p-6"
       >
         <h2 ref={title} tabIndex={-1} id="cookie-preferences-title" className="text-base font-semibold sm:text-lg">
-          Настройки cookies
+          {cookie.title}
         </h2>
         <p className="mt-1 text-sm leading-5 text-neutral-700 sm:mt-2 sm:leading-6">
-          С вашего согласия сайт использует cookies и передаёт Google Ads идентификатор рекламного клика и факт заявки. Выбор можно изменить внизу страницы.
+          {cookie.intro}
         </p>
         <details className="mt-1.5 text-sm leading-5 text-neutral-700 sm:mt-2 sm:leading-6">
-          <summary className="w-fit cursor-pointer underline underline-offset-2">Подробнее о cookies</summary>
+          <summary className="w-fit cursor-pointer underline underline-offset-2">{cookie.more}</summary>
           <p className="mt-2">
-            Ваш выбор хранится в браузере до 180 дней. После согласия Google Ads может использовать
-            собственные cookies сайта с префиксом <code>_gcl_</code> (обычно до 90 дней) для хранения
-            идентификаторов рекламных переходов. Google получает технические данные, включая IP-адрес,
-            сведения о переходе и сигнал об успешной заявке. Контакты и содержимое заявки в Google Ads
-            не отправляются. О сторонних cookies и сроках хранения рассказывает{" "}
-            <a className="underline" href="https://policies.google.com/technologies/cookies?hl=ru" target="_blank" rel="noreferrer">
-              справка Google
+            {cookie.before} <code>_gcl_</code> {cookie.after}{" "}
+            <a className="underline" href={`https://policies.google.com/technologies/cookies?hl=${locale}`} target="_blank" rel="noreferrer">
+              {cookie.help}
             </a>.
           </p>
         </details>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4">
-          <button type="button" className={choiceButton} onClick={() => choose("denied")}>Отказаться</button>
-          <button type="button" className={choiceButton} onClick={() => choose("allowed")}>Разрешить измерение</button>
+          <button type="button" className={choiceButton} onClick={() => choose("denied")}>{cookie.deny}</button>
+          <button type="button" className={choiceButton} onClick={() => choose("allowed")}>{cookie.allow}</button>
         </div>
       </section>
     </>

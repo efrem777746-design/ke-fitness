@@ -2,6 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+body { overflow-wrap: anywhere; }
+.btn { max-width: 100%; text-align: center; }
+.btn svg { flex-shrink: 0; }
+html:lang(ka) body { font-family: Arial, "Noto Sans Georgian Variable", sans-serif; }
+html:lang(ka) .eyebrow { letter-spacing: .05em; }
+html:lang(ka) .display {
+  font-size: clamp(1.75rem, 4.1vw, 3.5rem);
+  line-height: 1.16;
+  letter-spacing: -.025em;
+}
+html:lang(ka) h1.display { font-size: clamp(1.875rem, 4.6vw, 4rem); }
+html:lang(ka) .btn { padding-block: 8px; line-height: 1.4; }
+@media (max-width: 380px) {
+  .display { font-size: 11vw; }
+  html:lang(ka) .display { font-size: 7.6vw; }
+  form input::placeholder { font-size: 12px; }
+}
+
 :root { --ink:#121212; --muted:#6e6e73; --line:#dedede; --paper:#fff; --soft:#f6f6f4; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

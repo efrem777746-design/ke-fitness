@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "./Language";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
@@ -15,6 +16,7 @@ export const clientResults = [
 ];
 
 function ClientCard({ result }: { result: typeof clientResults[number] }) {
+  const { t: { results } } = useLanguage();
   const [active, setActive] = useState(0);
   const touchStart = useRef<number | null>(null);
   const hasGallery = result.images.length > 1;
@@ -25,13 +27,13 @@ function ClientCard({ result }: { result: typeof clientResults[number] }) {
     <div className="relative h-full w-full">
       <AnimatePresence initial={false} mode="wait">
         <motion.div key={result.images[active]} initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -18 }} transition={{ duration: 0.26, ease: "easeOut" }} className={`absolute inset-x-0 top-0 ${hasGallery ? "bottom-14" : "bottom-0"}`}>
-          <Image src={result.images[active]} alt={`Результат клиента ${result.id}`} fill sizes="(max-width: 639px) calc(100vw - 68px), (max-width: 1023px) calc((100vw - 88px) / 2), 380px" className="object-contain p-3 sm:p-4" />
+          <Image src={result.images[active]} alt={`${results.result} ${result.id}`} fill sizes="(max-width: 639px) calc(100vw - 68px), (max-width: 1023px) calc((100vw - 88px) / 2), 380px" className="object-contain p-3 sm:p-4" />
         </motion.div>
       </AnimatePresence>
       {hasGallery && (
         <div
           role="group"
-          aria-label={`Фотографии клиента ${result.id}`}
+          aria-label={`${results.photos} ${result.id}`}
           className="absolute bottom-2 left-1/2 flex -translate-x-1/2 touch-pan-y items-center rounded-full bg-[#171717] px-1"
           onTouchStart={(event) => { touchStart.current = event.touches[0].clientX; }}
           onTouchEnd={(event) => {
@@ -42,12 +44,12 @@ function ClientCard({ result }: { result: typeof clientResults[number] }) {
           }}
           onTouchCancel={() => { touchStart.current = null; }}
         >
-          <button type="button" aria-label="Предыдущее фото" onClick={() => move(-1)} className={photoArrow}><ChevronLeft size={15} aria-hidden="true" /></button>
+          <button type="button" aria-label={results.prevPhoto} onClick={() => move(-1)} className={photoArrow}><ChevronLeft size={15} aria-hidden="true" /></button>
           {result.images.map((image, index) => (
             <button
               type="button"
               key={image}
-              aria-label={`Фото ${index + 1}`}
+              aria-label={`${results.photo} ${index + 1}`}
               aria-current={active === index ? "true" : undefined}
               onClick={() => setActive(index)}
               className="grid h-11 w-8 place-items-center rounded-full hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
@@ -55,7 +57,7 @@ function ClientCard({ result }: { result: typeof clientResults[number] }) {
               <span className={`h-1.5 rounded-full transition-all ${active === index ? "w-4 bg-white" : "w-1.5 bg-white/45"}`} />
             </button>
           ))}
-          <button type="button" aria-label="Следующее фото" onClick={() => move(1)} className={photoArrow}><ChevronRight size={15} aria-hidden="true" /></button>
+          <button type="button" aria-label={results.nextPhoto} onClick={() => move(1)} className={photoArrow}><ChevronRight size={15} aria-hidden="true" /></button>
         </div>
       )}
     </div>
@@ -63,6 +65,7 @@ function ClientCard({ result }: { result: typeof clientResults[number] }) {
 }
 
 export default function ClientResults({ standalone = false }: { standalone?: boolean } = {}) {
+  const { t: { results } } = useLanguage();
   const track = useRef<HTMLDivElement>(null);
   const scroll = (direction: -1 | 1) => track.current?.scrollBy({ left: direction * track.current.clientWidth, behavior: "smooth" });
   const clientArrow = "inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full border border-neutral-300 px-4 text-sm font-semibold transition-colors hover:bg-black hover:text-white";
@@ -71,23 +74,23 @@ export default function ClientResults({ standalone = false }: { standalone?: boo
   return <section id="results" className={standalone ? "shell py-12 sm:py-20" : "shell py-28 sm:py-40"}>
     <div className="flex items-end justify-between gap-6">
       <div>
-        <p className="eyebrow">Результаты</p>
-        <Heading className="display mt-5 text-5xl font-semibold sm:text-7xl">Результаты<br/>моих клиентов</Heading>
+        <p className="eyebrow">{results.label}</p>
+        <Heading className="display mt-5 text-5xl font-semibold sm:text-7xl">{results.title[0]}<br/>{results.title[1]}</Heading>
       </div>
-      <div role="group" aria-label="Переключение между клиентами" className="hidden shrink-0 gap-2 lg:flex">
+      <div role="group" aria-label={results.switch} className="hidden shrink-0 gap-2 lg:flex">
         <button type="button" onClick={() => scroll(-1)} className={clientArrow}>
-          <ChevronLeft size={18} aria-hidden="true" /> Предыдущие клиенты
+          <ChevronLeft size={18} aria-hidden="true" /> {results.prev}
         </button>
         <button type="button" onClick={() => scroll(1)} className={clientArrow}>
-          Следующие клиенты <ChevronRight size={18} aria-hidden="true" />
+          {results.next} <ChevronRight size={18} aria-hidden="true" />
         </button>
       </div>
     </div>
     <p id="client-results-swipe-hint" className="mt-5 flex items-start gap-2 text-sm leading-5 text-neutral-600 lg:hidden">
       <ArrowLeft className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-      Смахните влево, чтобы увидеть следующего клиента
+      {results.swipe}
     </p>
-    <div ref={track} role="group" aria-label="Карточки клиентов" aria-describedby="client-results-swipe-hint" className="-mx-5 mt-6 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto pb-3 pl-5 pr-12 [scrollbar-width:none] sm:mx-0 sm:scroll-px-0 sm:px-0 lg:mt-14 [&::-webkit-scrollbar]:hidden">
+    <div ref={track} role="group" aria-label={results.cards} aria-describedby="client-results-swipe-hint" className="-mx-5 mt-6 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto pb-3 pl-5 pr-12 [scrollbar-width:none] sm:mx-0 sm:scroll-px-0 sm:px-0 lg:mt-14 [&::-webkit-scrollbar]:hidden">
       {clientResults.map((result) => <div key={result.id} className="w-[calc(100vw-68px)] shrink-0 snap-start sm:w-[calc((100vw-88px)/2)] sm:snap-align-none lg:w-[calc((100%-32px)/3)]"><ClientCard result={result}/></div>)}
     </div>
   </section>;

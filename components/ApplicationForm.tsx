@@ -3,14 +3,21 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
 import { trackAcceptedLead } from "../lib/ads-measurement";
-import { formatStockholmPrice, stockholmRates, stockholmTraining, type StockholmRateId } from "../lib/stockholm-training";
+import { useLanguage } from "./Language";
+import type { Plan } from "../lib/i18n/server";
+import { formatStockholmPrice, stockholmRates, type StockholmRateId } from "../lib/stockholm-training";
 
-export default function ApplicationForm({ plan, onClose, initialRate, requestTitle }: { plan: string; onClose?: () => void; initialRate?: StockholmRateId; requestTitle?: string }) {
- const isStockholm = plan === stockholmTraining;
- const formTitle = requestTitle ?? (isStockholm ? "Записаться на тренировку" : "Начать сопровождение");
- const dialogLabel = requestTitle ?? (isStockholm ? "Заявка на персональную тренировку" : "Заявка на сопровождение");
+export default function ApplicationForm({ plan, onClose, initialRate }: { plan: Plan; onClose?: () => void; initialRate?: StockholmRateId }) {
+ const { t, planNames, rateNames } = useLanguage();
+ const { form: copy } = t;
+ const isStockholm = plan === "stockholm";
+ const offer = plan === "workout" || plan === "nutrition" ? t.programs[plan] : null;
+ const planLabel = plan === "stockholm" ? t.stockholm.title :
+   plan === "workout" || plan === "nutrition" ? t.programs[plan].name : t.online[plan].name;
+ const formTitle = offer?.requestTitle ?? (isStockholm ? t.stockholm.book : copy.start);
+ const dialogLabel = offer?.requestTitle ?? (isStockholm ? copy.training : copy.coaching);
  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
- const [error, setError] = useState("");
+ const [error, setError] = useState<"missing" | "invalid" | "failure" | "unavailable">("failure");
  const [contactMethod, setContactMethod] = useState<"messenger" | "email">("messenger");
  const contactMethodId = useId();
  const submitting = useRef(false);
@@ -21,7 +28,6 @@ export default function ApplicationForm({ plan, onClose, initialRate, requestTit
   if (submitting.current) return;
   submitting.current = true;
   setStatus("sending");
-  setError("");
   const form = new FormData(event.currentTarget);
   if (isStockholm) {
    const rate = stockholmRates.find((option) => option.id === form.get("stockholmRate"));
@@ -29,20 +35,20 @@ export default function ApplicationForm({ plan, onClose, initialRate, requestTit
    form.delete("stockholmRate");
    form.delete("stockholmDistrict");
    // Preserve the webhook format: include the district and rate in the existing message.
-   const selection = rate ? `Тариф: ${rate.title} — ${formatStockholmPrice(rate.price)} SEK (${rate.term}).` : "";
+   const selection = rate ? `Тариф: ${rateNames[rate.id].title} — ${formatStockholmPrice(rate.price)} SEK (${rateNames[rate.id].term}).` : "";
    const goal = String(form.get("goal") ?? "").trim();
    form.set("goal", [selection, district ? `Район: ${district}` : "", goal].filter(Boolean).join("\n\n"));
   }
   for (const contact of ["email", "messenger"]) {
    if (!form.has(contact)) form.set(contact, "");
   }
-  const fallbackError = "Не удалось отправить заявку. Попробуйте ещё раз.";
   let leadId: unknown;
   try {
    const response = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(form.entries())) });
-   const result: { ok?: boolean; leadId?: string; error?: string } | null = await response.json().catch(() => null);
+   const result: { ok?: boolean; leadId?: string } | null = await response.json().catch(() => null);
    if (!response.ok || result?.ok !== true) {
-    setError(typeof result?.error === "string" ? result.error : fallbackError);
+    setError(response.status === 503 ? "unavailable" :
+      response.status === 400 ? (form.get("email") && String(form.get("name")).trim() ? "invalid" : "missing") : "failure");
     setStatus("error");
     submitting.current = false;
     return;
@@ -50,7 +56,7 @@ export default function ApplicationForm({ plan, onClose, initialRate, requestTit
    leadId = result.leadId;
   } catch {
    submitting.current = false;
-   setError(fallbackError);
+   setError("failure");
    setStatus("error");
    return;
   }
@@ -59,33 +65,41 @@ export default function ApplicationForm({ plan, onClose, initialRate, requestTit
  }
 
  const fields = <>
-   {onClose && <button type="button" onClick={onClose} className="absolute right-5 top-5 p-1 text-neutral-500 transition-colors hover:text-black" aria-label="Закрыть форму"><X size={20}/></button>}
-   {status === "success" ? <div role="status" className="py-10 pr-8"><p className="eyebrow">Заявка отправлена</p><p className="mt-5 text-2xl font-medium leading-8 tracking-[-.04em]">Спасибо! Я свяжусь с вами в течение 24 часов.</p>{onClose && <button type="button" onClick={onClose} className="btn btn-dark mt-9">Закрыть</button>}</div> : <>
-    <p className={onClose ? "eyebrow pr-6" : "eyebrow"}>Заявка · {plan}</p>{onClose && <h2 className="mt-4 text-3xl font-medium tracking-[-.05em]">{formTitle}</h2>}<p className="mt-3 text-sm leading-6 text-neutral-500">{isStockholm ? "Оставьте один контакт. Я пришлю варианты залов и предложу свободное время." : "Оставьте один контакт. Я уточню вашу цель и предложу подходящий формат."}</p>
-    <form onSubmit={submitApplication} className="mt-8 space-y-5">
+   {onClose && <button type="button" onClick={onClose} className="absolute right-5 top-5 p-1 text-neutral-500 transition-colors hover:text-black" aria-label={copy.closeForm}><X size={20}/></button>}
+   {status === "success" ? <div role="status" className="py-10 pr-8"><p className="eyebrow">{copy.sent}</p><p className="mt-5 text-2xl font-medium leading-8 tracking-[-.04em]">{copy.thanks}</p>{onClose && <button type="button" onClick={onClose} className="btn btn-dark mt-9">{copy.close}</button>}</div> : <>
+    <p className={onClose ? "eyebrow pr-6" : "eyebrow"}>{copy.request} · {planLabel}</p>{onClose && <h2 className="mt-4 text-3xl font-medium tracking-[-.05em]">{formTitle}</h2>}<p className="mt-3 text-sm leading-6 text-neutral-500">{isStockholm ? copy.localIntro : copy.onlineIntro}</p>
+    <form onSubmit={submitApplication}
+     onInvalid={(event) => {
+       const field = event.target;
+       if (field instanceof HTMLInputElement) field.setCustomValidity(field.validity.typeMismatch ? copy.invalid : copy.required);
+     }}
+     onInput={(event) => {
+       if (event.target instanceof HTMLInputElement) event.target.setCustomValidity("");
+     }}
+     className="mt-8 space-y-5">
      {isStockholm && <div>
-      <label htmlFor={rateFieldId} className="block text-sm font-medium">Тариф</label>
+      <label htmlFor={rateFieldId} className="block text-sm font-medium">{copy.rate}</label>
       <select id={rateFieldId} name="stockholmRate" defaultValue={initialRate ?? ""} className="mt-2 w-full border-b border-neutral-300 bg-white py-3 text-sm outline-none transition-colors focus:border-black">
-       <option value="">Без выбора тарифа</option>
-       {stockholmRates.map((rate) => <option key={rate.id} value={rate.id}>{rate.title} — {formatStockholmPrice(rate.price)} SEK</option>)}
+       <option value="">{copy.noRate}</option>
+       {stockholmRates.map((rate) => <option key={rate.id} value={rate.id}>{t.stockholm.rates[rate.id].short} — {formatStockholmPrice(rate.price)} SEK</option>)}
       </select>
      </div>}
-     <label className="block text-sm font-medium">Имя<input required name="name" autoComplete="name" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
+     <label className="block text-sm font-medium">{copy.name}<input required name="name" autoComplete="name" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
      <div>
-      <label htmlFor={contactMethodId} className="block text-sm font-medium">Как с вами связаться?</label>
+      <label htmlFor={contactMethodId} className="block text-sm font-medium">{copy.method}</label>
       <select id={contactMethodId} value={contactMethod} onChange={(event) => setContactMethod(event.target.value === "email" ? "email" : "messenger")} className="mt-2 w-full border-b border-neutral-300 bg-white py-3 text-sm outline-none transition-colors focus:border-black">
-       <option value="messenger">Telegram или WhatsApp</option>
-       <option value="email">E-mail</option>
+       <option value="messenger">{copy.messenger}</option>
+       <option value="email">{copy.email}</option>
       </select>
      </div>
      {contactMethod === "email"
-      ? <label className="block text-sm font-medium">Ваш e-mail<input key="email" required name="email" type="email" autoComplete="email" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
-      : <label className="block text-sm font-medium">Ваш Telegram или WhatsApp<input key="messenger" required name="messenger" placeholder="@имя или номер с кодом страны" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>}
-     {isStockholm && <label className="block text-sm font-medium">Удобный район <span className="font-normal text-neutral-400">(необязательно)</span><input name="stockholmDistrict" maxLength={100} className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>}
-     <label className="block text-sm font-medium">Цель <span className="font-normal text-neutral-400">(необязательно)</span><textarea name="goal" rows={3} className="mt-2 w-full resize-none border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
-     <input type="hidden" name="plan" value={plan}/>
-     {status === "error" && <p role="alert" className="text-sm text-red-700">{error}</p>}
-     <button disabled={status === "sending"} className="btn btn-dark w-full disabled:cursor-wait disabled:opacity-60">{status === "sending" ? "Отправляем…" : "Отправить заявку"}</button>
+      ? <label className="block text-sm font-medium">{copy.yourEmail}<input key="email" required name="email" type="email" autoComplete="email" className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
+      : <label className="block text-sm font-medium">{copy.yourMessenger}<input key="messenger" required name="messenger" placeholder={copy.placeholder} className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>}
+     {isStockholm && <label className="block text-sm font-medium">{copy.district} <span className="font-normal text-neutral-400">{copy.optional}</span><input name="stockholmDistrict" maxLength={100} className="mt-2 w-full border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>}
+     <label className="block text-sm font-medium">{copy.goal} <span className="font-normal text-neutral-400">{copy.optional}</span><textarea name="goal" rows={3} className="mt-2 w-full resize-none border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
+     <input type="hidden" name="plan" value={planNames[plan]}/>
+     {status === "error" && <p role="alert" className="text-sm text-red-700">{copy[error]}</p>}
+     <button disabled={status === "sending"} className="btn btn-dark w-full disabled:cursor-wait disabled:opacity-60">{status === "sending" ? copy.sending : copy.submit}</button>
     </form>
    </>}
  </>;
