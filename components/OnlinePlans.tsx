@@ -25,7 +25,7 @@ export default function OnlinePlans() {
       return (
       <article
        key={id}
-       className={`flex min-h-[500px] flex-col rounded-2xl border p-7 sm:p-9 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0 ${featured ? "border-white bg-white text-[#171717]" : "border-[#74787c] bg-[#36393d] text-white"}`}
+       className={`flex min-h-[500px] flex-col rounded-2xl border p-7 sm:p-9 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0 ${featured ? "border-white bg-white text-[#171717]" : id === "start" ? "border-[#6589a5] bg-[#263e53] text-white" : "border-[#ac8069] bg-[#50392f] text-white"}`}
       >
        <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-xl">{plan.name}</h3>
