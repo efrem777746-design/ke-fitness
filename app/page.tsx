@@ -40,6 +40,7 @@ const clubText = {
 const images = { hero: "/images/hero.png", contact: "/images/contact-training.jpg" };
 
 const benefitIcons = [Dumbbell, Salad, TrendingUp, Play, MessageCircle, ScanLine];
+const benefitColors = ["#2474ad", "#15825f", "#618609", "#c55b22", "#2474ad", "#15825f"];
 const programOffers = [
   { id: "workout", price: 50 },
   { id: "nutrition", price: 50 },
@@ -123,7 +124,7 @@ export default function Home() {
   </section>}
 
   <section className="shell service-section"><div className="grid gap-12 lg:grid-cols-[.75fr_1.25fr]"><div><p className="eyebrow">{t.approach.label}</p><h2 className="display mt-5 text-5xl font-semibold sm:text-7xl">{t.approach.title[0]}<br/>{t.approach.title[1]}</h2></div><p className="max-w-xl self-end text-lg leading-8 text-neutral-600">{t.approach.intro}</p></div>
-   <div className="mt-20 grid sm:grid-cols-2 lg:grid-cols-3">{benefits.map(({Icon,title,text},i)=><motion.article key={title} initial="hidden" whileInView="show" viewport={{once:true,amount:.2}} variants={rise} transition={{delay:i*.06,duration:.55}} className="min-h-64 px-0 py-8 sm:px-7 sm:py-10 lg:px-9"><Icon strokeWidth={1.4} className="h-6 w-6"/><h3 className="mt-14 text-xl font-medium tracking-[-.03em]">{title}</h3><p className="mt-3 max-w-xs text-sm leading-6 text-neutral-500">{text}</p></motion.article>)}</div>
+   <div className="mt-10 grid sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">{benefits.map(({Icon,title,text},i)=><motion.article key={title} initial="hidden" whileInView="show" viewport={{once:true,amount:.2}} variants={rise} transition={{delay:i*.06,duration:.55}} className="px-0 py-6 sm:px-7 sm:py-8 lg:px-9"><Icon aria-hidden="true" size={36} strokeWidth={1.8} color={benefitColors[i]}/><h3 className="mt-5 text-xl font-medium tracking-[-.03em]">{title}</h3><p className="mt-3 max-w-xs text-sm leading-6 text-neutral-500">{text}</p></motion.article>)}</div>
   </section>
 
   <ClientResults/>
