@@ -15,6 +15,28 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Check, ChevronDown, Dumbbell, MessageCircle, Play, Salad, ScanLine, TrendingUp } from "lucide-react";
 import { useState } from "react";
 
+const clubUrl = "https://ke-fitness-club.efrem77-7746.chatgpt.site";
+const clubText = {
+  "ru": [
+    "Фитнес-клуб",
+    "Тренируйся дома или в зале по готовой программе. Записывай рабочие веса, веди дневник питания и следи за прогрессом.",
+    "Попробовать 7 дней бесплатно",
+    "Войти в клуб"
+  ],
+  "en": [
+    "Fitness club",
+    "Follow a training plan at home or in the gym. Log your lifts, keep a food diary and track your progress.",
+    "Try 7 days free",
+    "Enter club"
+  ],
+  "ka": [
+    "ფიტნესკლუბი",
+    "ივარჯიშე სახლში ან დარბაზში მზა პროგრამით. ჩაიწერე სამუშაო წონები, აწარმოე კვების დღიური და თვალი ადევნე პროგრესს.",
+    "სცადე 7 დღე უფასოდ",
+    "კლუბში შესვლა"
+  ]
+} as const;
+
 const images = { hero: "/images/hero.png", contact: "/images/contact-training.jpg" };
 
 const benefitIcons = [Dumbbell, Salad, TrendingUp, Play, MessageCircle, ScanLine];
@@ -27,7 +49,8 @@ const rise = { hidden:{opacity:0,y:22}, show:{opacity:1,y:0} };
 export default function Home() {
  const [open,setOpen]=useState<number|null>(0);
  const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
- const { t, local, telegram, whatsapp } = useLanguage();
+ const { t, locale, local, telegram, whatsapp } = useLanguage();
+ const club = clubText[locale];
  const benefits = t.approach.benefits.map(([title, text], i) => ({ Icon: benefitIcons[i], title, text }));
  return <main
   onClickCapture={(event) => trackContactClick(event.target)}
@@ -36,8 +59,9 @@ export default function Home() {
   <LegacyAnchors />
   <section className="bg-[#121212] text-white">
    <nav className="shell">
-    <div className="flex items-center justify-between border-b border-white/15 py-4 sm:py-6">
+    <div className="club-nav flex items-center justify-between border-b border-white/15 py-4 sm:py-6">
      <a href="#top" className="text-lg font-bold tracking-[-.06em]">KE<span className="font-normal"> Fitness</span></a>
+     <a href="#club" className="club-link">{club[0]}</a>
      <div className="-my-2 flex items-center gap-5">
       <LanguageSwitcher />
       <a href="#contact" className="hidden text-sm text-white/80 sm:block">{t.contact} <ArrowUpRight className="inline h-4 w-4"/></a>
@@ -113,6 +137,21 @@ export default function Home() {
   <section className="shell py-28 sm:py-40"><div className="max-w-3xl"><p className="eyebrow">{t.process.label}</p><h2 className="display mt-5 text-5xl font-semibold sm:text-7xl">{t.process.title[0]}<br/>{t.process.title[1]}</h2></div><div className="mt-20 border-t border-neutral-200">{t.process.steps.map((step,i)=><motion.div initial={{opacity:0,x:-16}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{delay:i*.05}} className="group flex items-center justify-between border-b border-neutral-200 py-6 sm:py-8" key={step}><span className="w-14 text-xs text-neutral-400">0{i+1}</span><h3 className="mr-auto text-xl tracking-[-.03em] sm:text-3xl">{step}</h3><ArrowDownRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:translate-y-1" strokeWidth={1.3}/></motion.div>)}</div></section>
 
   <OnlinePlans />
+  <section id="club" aria-labelledby="club-title">
+   <div className="shell">
+    <div className="club-card">
+     <Image src="/images/club.webp" alt="" width={1536} height={1536} sizes="(max-width: 699px) 100vw, 300px" />
+     <div className="club-info">
+      <h2 id="club-title">KE Fitness Club</h2>
+      <p>{club[1]}</p>
+      <div className="club-actions">
+       <a href={clubUrl + "/?welcome=1&lang=" + locale}>{club[2]}</a>
+       <a href={clubUrl + "/?club=1&lang=" + locale}>{club[3]}</a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
 
   {local && <section id="programs" aria-labelledby="programs-title" className="border-b border-neutral-200 bg-[#f5f5f3] py-20 sm:py-28">
    <div className="shell">
