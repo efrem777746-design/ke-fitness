@@ -35,13 +35,6 @@ button { font:inherit; }
 @media(max-width:640px){ .shell{padding:0 20px}.display{letter-spacing:-.06em} }
 
 .club-nav { flex-wrap:wrap; gap:4px 14px; }
-.club-link {
-  display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  margin-left:auto; font-size:14px; font-weight:600; min-height:44px; padding:9px 18px;
-  border:1px solid #c5f755; border-radius:999px; background:#202918; color:#d5fa84;
-  transition:background-color .2s,color .2s;
-}
-.club-link:hover, .club-link:focus-visible { background:#c5f755; color:#101612; }
 .shell.service-section { padding-top:clamp(36px,4.5vw,68px); padding-bottom:clamp(40px,5vw,76px); }
 #club { padding:clamp(24px,4vw,56px) 0; }
 .club-card { background:#101211; color:white; display:grid; grid-template-columns:clamp(230px,26vw,300px) 1fr; align-items:center; border-radius:24px; overflow:hidden; }
@@ -59,9 +52,6 @@ button { font:inherit; }
  .club-info { padding:22px 18px; }
  .club-actions a { width:100%; padding-inline:10px; }
 }
-@media(max-width:460px) {
- .club-nav .club-link { order:3; width:100%; text-align:center; padding:10px; margin-top:8px; }
-}
 
 .hero-services { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; max-width:440px; }
 .hero-services .btn {
@@ -72,6 +62,8 @@ button { font:inherit; }
 .service-online { background:#c5f755; }
 .service-personal { background:#a9d8fa; }
 .service-programs { background:#ffc69e; }
+.hero-services .service-club { border:1px solid #c5f755; background:#202918; color:#d5fa84; }
+.hero-services .service-club:hover, .hero-services .service-club:focus-visible { background:#c5f755; color:#101612; }
 .hero-services .btn svg { stroke-width:2.25; }
 .hero-services .btn:focus-visible { outline:2px solid white; outline-offset:3px; }
 @media (hover:hover) {

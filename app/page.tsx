@@ -61,7 +61,6 @@ export default function Home() {
    <nav className="shell">
     <div className="club-nav flex items-center justify-between border-b border-white/15 py-4 sm:py-6">
      <a href="#top" className="text-lg font-bold tracking-[-.06em]">KE<span className="font-normal"> Fitness</span></a>
-     <a href="#club" className="club-link">{club[0]} <ChevronDown size={16} aria-hidden="true" /></a>
      <div className="-my-2 flex items-center gap-5">
       <LanguageSwitcher />
       <a href="#contact" className="hidden text-sm text-white/80 sm:block">{t.contact} <ArrowUpRight className="inline h-4 w-4"/></a>
@@ -88,6 +87,7 @@ export default function Home() {
        {local && <a className="btn service-programs" href="#programs">
         {t.programs.title} <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" />
        </a>}
+       <a className="btn service-club" href="#club">{club[0]} <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" /></a>
       </motion.div>
      </motion.div>
      <div className="relative h-[clamp(13.5rem,65vw,23rem)] overflow-hidden rounded-2xl bg-neutral-900 md:h-[clamp(26rem,58vw,37rem)] lg:h-[min(74svh,41rem)]">
