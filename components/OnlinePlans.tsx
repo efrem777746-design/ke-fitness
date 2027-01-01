@@ -25,7 +25,7 @@ export default function OnlinePlans() {
       return (
       <article
        key={id}
-       className={`flex min-h-[500px] flex-col rounded-2xl border p-7 sm:p-9 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0 ${featured ? "border-white bg-white text-[#171717]" : "border-white/15 bg-white/[.045]"}`}
+       className={`flex min-h-[500px] flex-col rounded-2xl border p-7 sm:p-9 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0 ${featured ? "border-white bg-white text-[#171717]" : "border-[#74787c] bg-[#36393d] text-white"}`}
       >
        <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-xl">{plan.name}</h3>
@@ -38,16 +38,16 @@ export default function OnlinePlans() {
        <div className="mt-8">
         <ul className="space-y-3">
          {plan.items.map((item) => (
-          <li key={item} className={`flex gap-3 text-sm leading-5 ${featured ? "text-neutral-700" : "text-white/70"}`}>
+          <li key={item} className={`flex gap-3 text-sm leading-5 ${featured ? "text-neutral-700" : "text-white/85"}`}>
            <Check className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.6}/>
            {item}
           </li>
          ))}
         </ul>
-        {"audience" in plan && <p className={`mt-6 border-t pt-4 text-sm leading-6 ${featured ? "border-neutral-200 text-neutral-700" : "border-white/15 text-white/70"}`}>{plan.audience}</p>}
+        {"audience" in plan && <p className={`mt-6 border-t pt-4 text-sm leading-6 ${featured ? "border-neutral-200 text-neutral-700" : "border-white/15 text-white/85"}`}>{plan.audience}</p>}
        </div>
        <div className="mt-auto pt-6">
-        <button type="button" onClick={() => setSelectedPlan(id)} className={`btn w-full ${featured ? "btn-dark" : "border border-white/30 text-white"}`}>
+        <button type="button" onClick={() => setSelectedPlan(id)} className={`btn w-full ${featured ? "btn-dark" : "border border-white/60 text-white hover:bg-white/10"}`}>
          {t.choose} <ArrowDownRight size={16}/>
         </button>
        </div>
