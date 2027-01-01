@@ -56,3 +56,20 @@ button { font:inherit; }
 @media(max-width:460px) {
  .club-nav .club-link { order:3; width:100%; text-align:center; padding:10px; background:#ffffff12; border-radius:20px; margin-top:8px; }
 }
+
+.hero-services { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; max-width:440px; }
+.hero-services .btn {
+  width:100%; justify-content:space-between; text-align:left; color:#101612;
+  font-size:clamp(14px,1.15vw,16px); line-height:1.35; padding:12px clamp(16px,2vw,24px);
+  transition:background-color .2s,transform .2s;
+}
+.service-online { background:#c5f755; }
+.service-personal { background:#a9d8fa; }
+.service-programs { background:#ffc69e; }
+.hero-services .btn svg { stroke-width:2.25; }
+.hero-services .btn:focus-visible { outline:2px solid white; outline-offset:3px; }
+@media (hover:hover) {
+  .service-online:hover { background:#d5fa84; }
+  .service-personal:hover { background:#c4e6ff; }
+  .service-programs:hover { background:#ffd7b9; }
+}

@@ -80,12 +80,12 @@ export default function Home() {
       <motion.p variants={rise} transition={{ duration: .7 }} className="mt-5 max-w-md text-base leading-7 text-white/80 md:mt-7 md:text-lg">
        {t.hero.intro} {t.inRussian}
       </motion.p>
-      <motion.div variants={rise} transition={{ duration: .7 }} className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3 md:mt-8">
-       <a className="btn btn-light !px-4" href="#plans">{t.hero.online} <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" /></a>
-       {local && <a className="btn !px-3 border border-[#a3a3a3] bg-[#a3a3a3] text-center leading-tight text-[#171717] hover:bg-[#b8b8b8]" href={`#${local.id}`}>
+      <motion.div variants={rise} transition={{ duration: .7 }} className="hero-services mt-6 md:mt-8">
+       <a className="btn service-online" href="#plans">{t.hero.online} <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" /></a>
+       {local && <a className="btn service-personal" href={`#${local.id}`}>
         {local.title} <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" />
        </a>}
-       {local && <a className="btn !px-3 border border-white/45 bg-black text-center leading-tight text-white hover:bg-neutral-900" href="#programs">
+       {local && <a className="btn service-programs" href="#programs">
         {t.programs.title} <ArrowDownRight size={17} className="shrink-0" aria-hidden="true" />
        </a>}
       </motion.div>
