@@ -65,8 +65,8 @@ export default function ApplicationForm({ plan, onClose, initialRate }: { plan: 
  }
 
  const fields = <>
-   {onClose && <button type="button" onClick={onClose} className="absolute right-5 top-5 p-1 text-neutral-500 transition-colors hover:text-black" aria-label={copy.closeForm}><X size={20}/></button>}
-   {status === "success" ? <div role="status" className="py-10 pr-8"><p className="eyebrow">{copy.sent}</p><p className="mt-5 text-2xl font-medium leading-8 tracking-[-.04em]">{copy.thanks}</p>{onClose && <button type="button" onClick={onClose} className="btn btn-dark mt-9">{copy.close}</button>}</div> : <>
+   {onClose && <button type="button" onClick={onClose} className="absolute right-5 top-5 rounded-full p-1" data-accent="peach" aria-label={copy.closeForm}><X size={20}/></button>}
+   {status === "success" ? <div role="status" className="py-10 pr-8"><p className="eyebrow">{copy.sent}</p><p className="mt-5 text-2xl font-medium leading-8 tracking-[-.04em]">{copy.thanks}</p>{onClose && <button type="button" onClick={onClose} className="btn mt-9" data-accent="mint">{copy.close}</button>}</div> : <>
     <p className={onClose ? "eyebrow pr-6" : "eyebrow"}>{copy.request} · {planLabel}</p>{onClose && <h2 className="mt-4 text-3xl font-medium tracking-[-.05em]">{formTitle}</h2>}<p className="mt-3 text-sm leading-6 text-neutral-500">{training ? copy.localIntro : copy.onlineIntro}</p>
     <form onSubmit={submitApplication}
      onInvalid={(event) => {
@@ -106,7 +106,7 @@ export default function ApplicationForm({ plan, onClose, initialRate }: { plan: 
      <label className="block text-sm font-medium">{copy.goal} <span className="font-normal text-neutral-400">{copy.optional}</span><textarea name="goal" rows={3} className="mt-2 w-full resize-none border-b border-neutral-300 bg-transparent px-0 py-3 outline-none transition-colors focus:border-black" /></label>
      {plan !== "online" && <input type="hidden" name="plan" value={planNames[plan]}/>}
      {status === "error" && <p role="alert" className="text-sm text-red-700">{copy[error]}</p>}
-     <button disabled={status === "sending"} className="btn btn-dark w-full disabled:cursor-wait disabled:opacity-60">{status === "sending" ? copy.sending : copy.submit}</button>
+     <button disabled={status === "sending"} data-accent={plan} className="btn w-full disabled:cursor-wait disabled:opacity-60">{status === "sending" ? copy.sending : copy.submit}</button>
     </form>
    </>}
  </>;

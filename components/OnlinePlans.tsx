@@ -47,7 +47,7 @@ export default function OnlinePlans() {
         {"audience" in plan && <p className={`mt-6 border-t pt-4 text-sm leading-6 ${featured ? "border-neutral-200 text-neutral-700" : "border-white/15 text-white/85"}`}>{plan.audience}</p>}
        </div>
        <div className="mt-auto pt-6">
-        <button type="button" onClick={() => setSelectedPlan(id)} className={`btn w-full ${featured ? "btn-dark" : "border border-white/60 text-white hover:bg-white/10"}`}>
+        <button type="button" onClick={() => setSelectedPlan(id)} className="btn w-full" data-accent={id}>
          {t.choose} <ArrowDownRight size={16}/>
         </button>
        </div>

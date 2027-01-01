@@ -21,7 +21,7 @@ function ClientCard({ result }: { result: typeof clientResults[number] }) {
   const touchStart = useRef<number | null>(null);
   const hasGallery = result.images.length > 1;
   const move = (direction: -1 | 1) => setActive((current) => (current + direction + result.images.length) % result.images.length);
-  const photoArrow = "grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
+  const photoArrow = "grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#a9d8fa] transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
 
   return <article className="relative h-[480px] shrink-0 overflow-hidden rounded-2xl bg-[#f5f5f3] shadow-[0_12px_30px_rgba(0,0,0,.08)] sm:h-[540px] sm:snap-center">
     <div className="relative h-full w-full">
@@ -54,7 +54,7 @@ function ClientCard({ result }: { result: typeof clientResults[number] }) {
               onClick={() => setActive(index)}
               className="grid h-11 w-8 place-items-center rounded-full hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
-              <span className={`h-1.5 rounded-full transition-all ${active === index ? "w-4 bg-white" : "w-1.5 bg-white/45"}`} />
+              <span className={`h-1.5 rounded-full transition-all ${active === index ? "w-4 bg-[#c5f755]" : "w-1.5 bg-white/45"}`} />
             </button>
           ))}
           <button type="button" aria-label={results.nextPhoto} onClick={() => move(1)} className={photoArrow}><ChevronRight size={15} aria-hidden="true" /></button>
@@ -68,7 +68,7 @@ export default function ClientResults({ standalone = false }: { standalone?: boo
   const { t: { results } } = useLanguage();
   const track = useRef<HTMLDivElement>(null);
   const scroll = (direction: -1 | 1) => track.current?.scrollBy({ left: direction * track.current.clientWidth, behavior: "smooth" });
-  const clientArrow = "inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full border border-neutral-300 px-4 text-sm font-semibold transition-colors hover:bg-black hover:text-white";
+  const clientArrow = "inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors";
   const Heading = standalone ? "h1" : "h2";
 
   return <section id="results" className={standalone ? "shell py-12 sm:py-20" : "shell py-28 sm:py-40"}>
@@ -78,10 +78,10 @@ export default function ClientResults({ standalone = false }: { standalone?: boo
         <Heading className="display mt-5 text-5xl font-semibold sm:text-7xl">{results.title[0]}<br/>{results.title[1]}</Heading>
       </div>
       <div role="group" aria-label={results.switch} className="hidden shrink-0 gap-2 lg:flex">
-        <button type="button" onClick={() => scroll(-1)} className={clientArrow}>
+        <button type="button" onClick={() => scroll(-1)} data-accent="sky" className={clientArrow}>
           <ChevronLeft size={18} aria-hidden="true" /> {results.prev}
         </button>
-        <button type="button" onClick={() => scroll(1)} className={clientArrow}>
+        <button type="button" onClick={() => scroll(1)} data-accent="peach" className={clientArrow}>
           {results.next} <ChevronRight size={18} aria-hidden="true" />
         </button>
       </div>

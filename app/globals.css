@@ -71,3 +71,18 @@ button { font:inherit; }
   .service-personal:hover { background:#c4e6ff; }
   .service-programs:hover { background:#ffd7b9; }
 }
+
+/* Shared action colours across services, plan forms and contact links. */
+[data-accent] { --accent:#c5f755; background-color:var(--accent); color:#101612; }
+:is([data-accent="local"],[data-accent="start"],[data-accent="sky"]) { --accent:#a9d8fa; }
+:is([data-accent="workout"],[data-accent="quarter"],[data-accent="peach"]) { --accent:#ffc69e; }
+:is([data-accent="nutrition"],[data-accent="mint"]) { --accent:#95e9c2; }
+[data-accent="rose"] { --accent:#ffbad7; }
+.club-actions a:last-child { background:#202918; border-color:#c5f755; color:#d5fa84; }
+.faq-icon { width:32px; height:32px; padding:6px; border-radius:50%; color:#101612; background:#cce7fc; }
+[aria-expanded="true"] .faq-icon { background:#c5f755; }
+[data-accent]:focus-visible, .club-actions a:focus-visible { outline:3px solid #3476cf; outline-offset:3px; }
+@media (hover:hover) {
+  [data-accent]:hover:not(:disabled) { background-color:color-mix(in srgb,var(--accent),white 22%); }
+  .club-actions a:hover { background:#d5fa84; color:#101612; }
+}

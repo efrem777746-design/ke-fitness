@@ -63,7 +63,7 @@ export default function Home() {
      <a href="#top" className="text-lg font-bold tracking-[-.06em]">KE<span className="font-normal"> Fitness</span></a>
      <div className="-my-2 flex items-center gap-5">
       <LanguageSwitcher />
-      <a href="#contact" className="hidden text-sm text-white/80 sm:block">{t.contact} <ArrowUpRight className="inline h-4 w-4"/></a>
+      <a href="#contact" className="hidden rounded-full px-4 py-2 text-sm font-semibold sm:block" data-accent="mint">{t.contact} <ArrowUpRight className="inline h-4 w-4"/></a>
      </div>
     </div>
    </nav>
@@ -103,7 +103,7 @@ export default function Home() {
      <h2 id="training-title" className="display text-4xl font-semibold sm:text-6xl">
       {local.title}
      </h2>
-     <button type="button" className="btn btn-dark mt-8" onClick={() => setSelectedPlan("local")}>
+     <button type="button" className="btn mt-8" data-accent="local" onClick={() => setSelectedPlan("local")}>
       {local.book} <ArrowUpRight size={16} aria-hidden="true" />
      </button>
     </div>
@@ -130,7 +130,7 @@ export default function Home() {
 
   <section id="about" className="bg-[#f5f5f3] py-20 sm:py-28">
    <TrainerProfile>
-    <a href="#contact" className="mt-10 inline-flex items-center gap-2 border-b border-black pb-1 text-sm font-semibold">{t.about.discuss} <ArrowUpRight size={16}/></a>
+    <a href="#contact" className="btn mt-10" data-accent="online">{t.about.discuss} <ArrowUpRight size={16}/></a>
    </TrainerProfile>
   </section>
 
@@ -169,7 +169,7 @@ export default function Home() {
         <span className="text-sm font-medium">€</span>
        </p>
        <p className="mb-6 mt-3 max-w-sm text-sm leading-6 text-neutral-600">{offer.description}</p>
-       <button type="button" aria-label={`${t.programs.request}: ${offer.name}`} onClick={() => setSelectedPlan(id)} className="btn btn-dark mt-auto">
+       <button type="button" aria-label={`${t.programs.request}: ${offer.name}`} onClick={() => setSelectedPlan(id)} className="btn mt-auto" data-accent={id}>
         {t.programs.request} <ArrowUpRight size={16} aria-hidden="true"/>
        </button>
       </article>
@@ -179,7 +179,7 @@ export default function Home() {
    </div>
   </section>}
 
-  <section className="shell service-section"><div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]"><div><p className="eyebrow">{t.faq.label}</p><h2 className="display mt-5 text-5xl font-semibold sm:text-7xl">{t.faq.title[0]}<br/>{t.faq.title[1]}</h2></div><div className="border-t border-neutral-200">{t.faq.items.map(([q,a],i)=><div className="border-b border-neutral-200" key={q}><button onClick={()=>setOpen(open===i?null:i)} className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg tracking-[-.025em] sm:text-xl"><span>{q}</span><ChevronDown className={`h-5 w-5 shrink-0 transition-transform ${open===i?"rotate-180":""}`}/></button><AnimatePresence>{open===i&&<motion.div initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} className="overflow-hidden"><p className="max-w-xl pb-6 text-sm leading-7 text-neutral-500">{a}</p></motion.div>}</AnimatePresence></div>)}</div></div></section>
+  <section className="shell service-section"><div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]"><div><p className="eyebrow">{t.faq.label}</p><h2 className="display mt-5 text-5xl font-semibold sm:text-7xl">{t.faq.title[0]}<br/>{t.faq.title[1]}</h2></div><div className="border-t border-neutral-200">{t.faq.items.map(([q,a],i)=><div className="border-b border-neutral-200" key={q}><button aria-expanded={open===i} onClick={()=>setOpen(open===i?null:i)} className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg tracking-[-.025em] sm:text-xl"><span>{q}</span><ChevronDown className={`faq-icon h-5 w-5 shrink-0 transition-transform ${open===i?"rotate-180":""}`}/></button><AnimatePresence>{open===i&&<motion.div initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} className="overflow-hidden"><p className="max-w-xl pb-6 text-sm leading-7 text-neutral-500">{a}</p></motion.div>}</AnimatePresence></div>)}</div></div></section>
 
   <section id="contact" className="bg-black text-white">
    <div className="shell">
@@ -194,10 +194,10 @@ export default function Home() {
        <h2 className="display mt-5 max-w-3xl text-6xl font-semibold sm:text-7xl lg:text-8xl">{t.footer.title[0]}<br/>{t.footer.title[1]}</h2>
        <p className="mt-7 max-w-md leading-7 text-white/75">{t.footer.intro}</p>
        <div className="mt-9 flex flex-wrap gap-3">
-        <a className="btn btn-light" href={telegram} target="_blank">Telegram <ArrowUpRight size={16}/></a>
-        {whatsapp && <a className="btn border border-white/35 bg-white/10 text-white" href={whatsapp} target="_blank">WhatsApp <ArrowUpRight size={16}/></a>}
-        <a className="btn border border-white/35 bg-white/10 text-white" href="https://instagram.com/efremovtrainer" target="_blank">Instagram <ArrowUpRight size={16}/></a>
-        <a className="btn border border-white/35 bg-white/10 text-white" href="mailto:efrem77.7735@gmail.com">{t.footer.email} <ArrowUpRight size={16}/></a>
+        <a className="btn" data-accent="sky" href={telegram} target="_blank">Telegram <ArrowUpRight size={16}/></a>
+        {whatsapp && <a className="btn" data-accent="mint" href={whatsapp} target="_blank">WhatsApp <ArrowUpRight size={16}/></a>}
+        <a className="btn" data-accent="rose" href="https://instagram.com/efremovtrainer" target="_blank">Instagram <ArrowUpRight size={16}/></a>
+        <a className="btn" data-accent="peach" href="mailto:efrem77.7735@gmail.com">{t.footer.email} <ArrowUpRight size={16}/></a>
        </div>
       </div>
       <div className="relative aspect-[4/5] w-full max-w-[440px] justify-self-center overflow-hidden rounded-2xl bg-neutral-900 md:justify-self-end">

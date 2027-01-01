@@ -35,7 +35,7 @@ export function LanguageSwitcher() {
           {index > 0 && <span aria-hidden="true" className="text-white/35">/</span>}
           <button type="button" lang={code} aria-label={languages[code]} title={languages[code]}
             aria-pressed={code === locale} disabled={pending} onClick={() => select(code)}
-            className="min-h-11 min-w-11 rounded-lg font-semibold text-white/65 transition-colors hover:text-white aria-pressed:text-white aria-pressed:underline aria-pressed:underline-offset-4">
+            className="min-h-11 min-w-11 rounded-lg font-semibold text-white/65 transition-colors hover:text-[#a9d8fa] aria-pressed:text-[#c5f755] aria-pressed:bg-[#202918]">
             {code.toUpperCase()}
           </button>
         </Fragment>

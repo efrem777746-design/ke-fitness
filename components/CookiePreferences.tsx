@@ -33,14 +33,14 @@ export default function CookiePreferences() {
     if (returnFocus) settingsButton.current?.focus({ preventScroll: true });
   }
 
-  const choiceButton = "flex min-h-11 items-center justify-center rounded-full border border-neutral-300 bg-white px-2 py-2 text-center text-sm font-semibold leading-tight text-[#171717] hover:bg-neutral-100 sm:px-4";
+  const choiceButton = "flex min-h-11 items-center justify-center rounded-full border border-transparent bg-[#cce7fc] px-2 py-2 text-center text-sm font-semibold leading-tight text-[#171717] hover:bg-[#a9d8fa] sm:px-4";
 
   return (
     <>
       <button
         ref={settingsButton}
         type="button"
-        className="w-fit underline underline-offset-2 hover:text-white"
+        className="w-fit text-[#a9d8fa] underline underline-offset-2 hover:text-white"
         aria-controls="cookie-preferences"
         aria-expanded={open}
         onClick={() => {
