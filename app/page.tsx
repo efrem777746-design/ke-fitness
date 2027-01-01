@@ -61,7 +61,7 @@ export default function Home() {
    <nav className="shell">
     <div className="club-nav flex items-center justify-between border-b border-white/15 py-4 sm:py-6">
      <a href="#top" className="text-lg font-bold tracking-[-.06em]">KE<span className="font-normal"> Fitness</span></a>
-     <a href="#club" className="club-link">{club[0]}</a>
+     <a href="#club" className="club-link">{club[0]} <ChevronDown size={16} aria-hidden="true" /></a>
      <div className="-my-2 flex items-center gap-5">
       <LanguageSwitcher />
       <a href="#contact" className="hidden text-sm text-white/80 sm:block">{t.contact} <ArrowUpRight className="inline h-4 w-4"/></a>
@@ -122,7 +122,7 @@ export default function Home() {
    </div>
   </section>}
 
-  <section className="shell py-28 sm:py-40"><div className="grid gap-12 lg:grid-cols-[.75fr_1.25fr]"><div><p className="eyebrow">{t.approach.label}</p><h2 className="display mt-5 text-5xl font-semibold sm:text-7xl">{t.approach.title[0]}<br/>{t.approach.title[1]}</h2></div><p className="max-w-xl self-end text-lg leading-8 text-neutral-600">{t.approach.intro}</p></div>
+  <section className="shell service-section"><div className="grid gap-12 lg:grid-cols-[.75fr_1.25fr]"><div><p className="eyebrow">{t.approach.label}</p><h2 className="display mt-5 text-5xl font-semibold sm:text-7xl">{t.approach.title[0]}<br/>{t.approach.title[1]}</h2></div><p className="max-w-xl self-end text-lg leading-8 text-neutral-600">{t.approach.intro}</p></div>
    <div className="mt-20 grid sm:grid-cols-2 lg:grid-cols-3">{benefits.map(({Icon,title,text},i)=><motion.article key={title} initial="hidden" whileInView="show" viewport={{once:true,amount:.2}} variants={rise} transition={{delay:i*.06,duration:.55}} className="min-h-64 px-0 py-8 sm:px-7 sm:py-10 lg:px-9"><Icon strokeWidth={1.4} className="h-6 w-6"/><h3 className="mt-14 text-xl font-medium tracking-[-.03em]">{title}</h3><p className="mt-3 max-w-xs text-sm leading-6 text-neutral-500">{text}</p></motion.article>)}</div>
   </section>
 
@@ -134,7 +134,7 @@ export default function Home() {
    </TrainerProfile>
   </section>
 
-  <section className="shell py-28 sm:py-40"><div className="max-w-3xl"><p className="eyebrow">{t.process.label}</p><h2 className="display mt-5 text-5xl font-semibold sm:text-7xl">{t.process.title[0]}<br/>{t.process.title[1]}</h2></div><div className="mt-20 border-t border-neutral-200">{t.process.steps.map((step,i)=><motion.div initial={{opacity:0,x:-16}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{delay:i*.05}} className="group flex items-center justify-between border-b border-neutral-200 py-6 sm:py-8" key={step}><span className="w-14 text-xs text-neutral-400">0{i+1}</span><h3 className="mr-auto text-xl tracking-[-.03em] sm:text-3xl">{step}</h3><ArrowDownRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:translate-y-1" strokeWidth={1.3}/></motion.div>)}</div></section>
+  <section className="shell service-section"><div className="max-w-3xl"><p className="eyebrow">{t.process.label}</p><h2 className="display mt-5 text-5xl font-semibold sm:text-7xl">{t.process.title[0]}<br/>{t.process.title[1]}</h2></div><div className="mt-20 border-t border-neutral-200">{t.process.steps.map((step,i)=><motion.div initial={{opacity:0,x:-16}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{delay:i*.05}} className="group flex items-center justify-between border-b border-neutral-200 py-6 sm:py-8" key={step}><span className="w-14 text-xs text-neutral-400">0{i+1}</span><h3 className="mr-auto text-xl tracking-[-.03em] sm:text-3xl">{step}</h3><ArrowDownRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:translate-y-1" strokeWidth={1.3}/></motion.div>)}</div></section>
 
   <OnlinePlans />
   <section id="club" aria-labelledby="club-title">
